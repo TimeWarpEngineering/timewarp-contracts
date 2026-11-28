@@ -21,15 +21,17 @@ Acceptance criteria:
 
 ## Results
 
-- `source/Directory.Build.props`: `<Version>` 2.0.0-beta.34 → 2.0.0-beta.35 (hyphen, one bump).
+- `source/Directory.Build.props`: `<Version>` 2.0.0-beta.34 → 2.0.0-beta.35 (hyphen, one bump). `<Version>` was not bumped again.
 - `./bin/dev check-version`: source `2.0.0-beta.35`, NuGet latest `2.0.0-beta.34`, one prerelease increment ahead, safe to release. Package checked: TimeWarp.Contracts.
 - Boy-scout: `vscode-window-icon` was a non-blocking advisory (missing gitignored `.vscode/settings.json`). `ganda repo audit --fix` wrote that local file. Nothing tracked to commit.
+- Boy-scout: the commit hook's `ganda repo attest` failed `package-pin-currency` (5 dev-only pins behind nuget.org). `ganda repo audit --fix` bumped `Directory.Packages.props`: TimeWarp.Nuru and TimeWarp.Nuru.DevCli 4.0.0-beta.17 → 4.0.0-beta.18, TimeWarp.Amuru and TimeWarp.Amuru.Tools 3.0.0-beta.10 → 3.0.0-beta.11, TimeWarp.Build.Tasks 2.0.1-beta.1 → 2.0.1-beta.2. It also dropped the UTF-8 BOM on that file. No other pins moved.
+- `dotnet run --file tools/dev-cli/dev.cs -- --help` compiled the dev CLI against those pins and printed the command list.
 
 ### Gates
 
-- `./bin/dev build` — passed (0 warnings, 0 errors).
-- No test file covers `<Version>` in `source/Directory.Build.props`. Tests do not mention the package version, and this change added or edited no test file.
-- `ganda repo audit` — exit 0, 42 passed, 0 failed, 1 advisory warning (`vscode-window-icon`). After `ganda repo audit --fix`: 43 passed, 0 failed, 0 warnings.
+- `./bin/dev build` — passed after the pin bump (0 warnings, 0 errors). The build before the pin bump also passed (0 warnings, 0 errors).
+- No test file covers `<Version>` or the dev-only pins. Tests do not mention the package version, and this change added or edited no test file.
+- `ganda repo audit` — first run exit 0 with 1 advisory (`vscode-window-icon`). After the attest failure, `ganda repo audit --fix` bumped the five pins and passed: 43 passed, 0 failed, 0 warnings.
 
 ### How to validate
 
