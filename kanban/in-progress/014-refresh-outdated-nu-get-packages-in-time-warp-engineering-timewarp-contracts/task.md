@@ -24,6 +24,8 @@ Acceptance:
 - Minted by ganda task wave run 20261128T223459Z-6b848e
 - Boy-scout: `vscode-window-icon` was a non-blocking advisory (missing gitignored `.vscode/settings.json`). `ganda repo audit --fix` wrote that local file. Nothing tracked to commit.
 - Implement oracle: implemented by implementer-cursor (cursor, vendor xai, model grok-4.7-high), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-11-28T23:37:40Z
+- Review oracle: claude-opus-5-5 (Claude Code, headless), session id not exposed, effort 1, roster general, turn cap 80 — disposition clean, 2026-11-29
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 84a4682f-a022-4fc6-8b32-28b2355df9fa, max-turns 80, artifacts general.md, merged.md, disposition.md — 2026-11-28T23:38:44Z
 
 ## Results
 
@@ -38,6 +40,13 @@ Acceptance:
 - No test file was added or edited, and no product type changed, so no test file was run.
 - `ganda repo audit` — exit 0, 42 passed, 0 failed, 1 advisory warning (`vscode-window-icon`). After `ganda repo audit --fix`: 43 passed, 0 failed, 0 warnings.
 
+### Review
+
+- Rounds: 1. Effort 1, roster: general.
+- Final counts: bug 0, suggestion 0, nit 0 (0 open, 0 fixed, 0 wontfix).
+- Disposition: **clean**. No findings and no wontfix.
+- Paths: `review/review-framework.md`, `review/round-1/general.md`, `review/round-1/merged.md`, `review/disposition.md`.
+
 ### How to validate
 
 Smoke:
@@ -49,3 +58,7 @@ dotnet run --file tools/dev-cli/dev.cs -- --help
 ```
 
 Expect: the Terminal pin is `2.0.0-beta.3`, `<Version>` is still `2.0.0-beta.35`, and the dev CLI help lists `build`, `pack`, `test`, `workflow`, and `self-install`.
+
+## Review
+
+- Round 1: Done
