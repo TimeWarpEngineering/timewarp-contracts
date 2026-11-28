@@ -47,3 +47,4 @@ Expect: `<Version>2.0.0-beta.35</Version>`. `check-version` reports source `2.0.
 ## Session
 
 - Minted by ganda task wave run 20261128T201439Z-9785fe
+- Implement oracle: implemented by implementer-cursor (cursor, vendor xai, model grok-4.7-high), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-11-28T20:50:16Z
