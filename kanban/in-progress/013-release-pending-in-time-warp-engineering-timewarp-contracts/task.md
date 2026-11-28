@@ -9,6 +9,39 @@ The version is not already ahead of the feed. Plan one bump for this change. Do 
 
 Version: set <Version> in source/Directory.Build.props from 2.0.0-beta.34 to 2.0.0-beta.35 in this pull request. The prerelease suffix is -beta.N, never +beta.N. The wave releases it after merge.
 
+## Goal (implementer restatement)
+
+The default branch has shipping commits after the v2.0.0-beta.34 release, and the package version in source is still that same number. This pull request raises `<Version>` in `source/Directory.Build.props` once, from `2.0.0-beta.34` to `2.0.0-beta.35`, so the wave can publish that prerelease after merge.
+
+Acceptance criteria:
+
+- [x] `source/Directory.Build.props` `<Version>` is `2.0.0-beta.35`, with a hyphen prerelease suffix (`-beta.35`).
+- [x] The version moves once. No second bump in this pull request.
+- [x] `./bin/dev build` and `ganda repo audit` pass.
+
+## Results
+
+- `source/Directory.Build.props`: `<Version>` 2.0.0-beta.34 → 2.0.0-beta.35 (hyphen, one bump).
+- `./bin/dev check-version`: source `2.0.0-beta.35`, NuGet latest `2.0.0-beta.34`, one prerelease increment ahead, safe to release. Package checked: TimeWarp.Contracts.
+- Boy-scout: `vscode-window-icon` was a non-blocking advisory (missing gitignored `.vscode/settings.json`). `ganda repo audit --fix` wrote that local file. Nothing tracked to commit.
+
+### Gates
+
+- `./bin/dev build` — passed (0 warnings, 0 errors).
+- No test file covers `<Version>` in `source/Directory.Build.props`. Tests do not mention the package version, and this change added or edited no test file.
+- `ganda repo audit` — exit 0, 42 passed, 0 failed, 1 advisory warning (`vscode-window-icon`). After `ganda repo audit --fix`: 43 passed, 0 failed, 0 warnings.
+
+### How to validate
+
+Smoke:
+
+```bash
+grep '<Version>' source/Directory.Build.props
+./bin/dev check-version
+```
+
+Expect: `<Version>2.0.0-beta.35</Version>`. `check-version` reports source `2.0.0-beta.35`, NuGet latest `2.0.0-beta.34`, and "Version in source is new — safe to release."
+
 ## Session
 
 - Minted by ganda task wave run 20261128T201439Z-9785fe
