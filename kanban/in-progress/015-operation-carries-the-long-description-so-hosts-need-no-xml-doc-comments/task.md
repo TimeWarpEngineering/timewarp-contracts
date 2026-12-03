@@ -51,20 +51,21 @@ all read the same string.
 
 - Created: b4084b5f-e70f-48de-a646-6fb19da165f7 (2026-12-02)
 - Implementation: implementer walk (2026-12-03). `Details` on `OperationAttribute` and `OperationDescriptor`. Package version `2.0.0-beta.36` because `2.0.0-beta.35` is already published.
+- Audit fix: `ganda repo audit --fix` bumped dev and test pins in `Directory.Packages.props` (Nuru and Nuru.DevCli beta.19, Amuru and Amuru.Tools beta.12, Terminal beta.5, SourceGenerators beta.18, Jaribu.TestingPlatform beta.20). Build and the affected classes passed again.
 
 ## Results
 
-`OperationAttribute.Details` is the long description of an operation, and `OperationDescriptor` carries that same value beside `Description`. Null or whitespace means there is no long text, the same blank rule as `Group` and `Title`. `Description` stays the one-line summary hosts list. A multi-line value is a C# raw string literal, and hosts keep the line breaks left in that literal for the OpenAPI description, the MCP tool description body, and CLI long help. The package version is `2.0.0-beta.36`, one prerelease above the published `2.0.0-beta.35`.
+`OperationAttribute.Details` is the long description of an operation, and `OperationDescriptor` carries that same value beside `Description`. Null or whitespace means there is no long text, the same blank rule as `Group` and `Title`. `Description` stays the one-line summary hosts list. A multi-line value is a C# raw string literal, and hosts keep the line breaks left in that literal for the OpenAPI description, the MCP tool description body, and CLI long help. The package version is `2.0.0-beta.36`, one prerelease above the published `2.0.0-beta.35`. `ganda repo audit --fix` also brought the dev and test package pins current.
 
 ### Gates
 
-- `./bin/dev build` — passed, 0 warnings, 0 errors.
-- `dotnet run --file tests/timewarp-contracts-tests/operation-attribute-details-tests.cs` — not a standalone runfile (no `#if !JARIBU_MULTI` guard). File-based compile failed with CS0246 because the file belongs to the test project. CI runs the suite. Class execution: `dotnet tests/timewarp-contracts-tests/bin/Release/net11.0/timewarp-contracts-tests.dll --filter-class Details_Given_` passed, 7 succeeded, 0 failed (this file and `operation-catalog-details-tests.cs`).
+- `./bin/dev build` — passed, 0 warnings, 0 errors. Re-run after the pin bump: passed, 0 warnings, 0 errors.
+- `dotnet run --file tests/timewarp-contracts-tests/operation-attribute-details-tests.cs` — not a standalone runfile (no `#if !JARIBU_MULTI` guard). File-based compile failed with CS0246 because the file belongs to the test project. CI runs the suite. Class execution: `dotnet tests/timewarp-contracts-tests/bin/Release/net11.0/timewarp-contracts-tests.dll --filter-class Details_Given_` passed, 7 succeeded, 0 failed (this file and `operation-catalog-details-tests.cs`). Repeated after the Jaribu.TestingPlatform bump to beta.20: passed, 7 succeeded.
 - `dotnet run --file tests/timewarp-contracts-tests/operation-catalog-details-tests.cs` — not a standalone runfile (no `#if !JARIBU_MULTI` guard). File-based compile failed with CS0246. Covered by the `Details_Given_` class run above: passed.
-- `dotnet run --file tests/timewarp-contracts-tests/operation-catalog-group-tests.cs` — not a standalone runfile (no `#if !JARIBU_MULTI` guard). File-based compile failed with CS0246. Class execution: `dotnet tests/timewarp-contracts-tests/bin/Release/net11.0/timewarp-contracts-tests.dll --filter-class Group_Given_` passed, 7 succeeded, 0 failed.
-- `dotnet run --file tests/timewarp-contracts-tests/operation-catalog-tool-hint-tests.cs` — not a standalone runfile (no `#if !JARIBU_MULTI` guard). File-based compile failed with CS0246. Class execution: `dotnet tests/timewarp-contracts-tests/bin/Release/net11.0/timewarp-contracts-tests.dll --filter-class ToolHints_Given_` passed, 4 succeeded, 0 failed.
+- `dotnet run --file tests/timewarp-contracts-tests/operation-catalog-group-tests.cs` — not a standalone runfile (no `#if !JARIBU_MULTI` guard). File-based compile failed with CS0246. Class execution: `dotnet tests/timewarp-contracts-tests/bin/Release/net11.0/timewarp-contracts-tests.dll --filter-class Group_Given_` passed, 7 succeeded, 0 failed. Repeated after the Jaribu pin bump: passed, 7 succeeded.
+- `dotnet run --file tests/timewarp-contracts-tests/operation-catalog-tool-hint-tests.cs` — not a standalone runfile (no `#if !JARIBU_MULTI` guard). File-based compile failed with CS0246. Class execution: `dotnet tests/timewarp-contracts-tests/bin/Release/net11.0/timewarp-contracts-tests.dll --filter-class ToolHints_Given_` passed, 4 succeeded, 0 failed. Repeated after the Jaribu pin bump: passed, 4 succeeded.
 - `./bin/dev check-version` — source `2.0.0-beta.36`, NuGet latest `2.0.0-beta.35`, safe to release.
-- `ganda repo audit` — pass, 42 passed, 0 failed, 1 warning (`vscode-window-icon`: VS Code window-icon configuration is incomplete).
+- `ganda repo audit` — the commit attest failed `package-pin-currency` (seven dev and test pins behind). `ganda repo audit --fix` bumped them. Re-run: pass, 43 passed, 0 failed, 0 warnings.
 
 ### How to validate
 
