@@ -53,6 +53,8 @@ all read the same string.
 - Implementation: implementer walk (2026-12-03). `Details` on `OperationAttribute` and `OperationDescriptor`. Package version `2.0.0-beta.36` because `2.0.0-beta.35` is already published.
 - Audit fix: `ganda repo audit --fix` bumped dev and test pins in `Directory.Packages.props` (Nuru and Nuru.DevCli beta.19, Amuru and Amuru.Tools beta.12, Terminal beta.5, SourceGenerators beta.18, Jaribu.TestingPlatform beta.20). Build and the affected classes passed again.
 - Implement oracle: implemented by implementer-cursor (cursor, vendor xai, model grok-4.7-high), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-03T12:21:12Z
+- Review oracle: claude (claude-opus-5-5), effort 2, roster general, turn cap 120, 1 round, disposition accepted-exceptions — 2026-12-03
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 0772e42e-1420-472f-aaf5-9ecee869d14c, max-turns 120, artifacts general.md, merged.md, disposition.md — 2026-12-03T12:22:45Z
 
 ## Results
 
@@ -68,11 +70,23 @@ all read the same string.
 - `./bin/dev check-version` — source `2.0.0-beta.36`, NuGet latest `2.0.0-beta.35`, safe to release.
 - `ganda repo audit` — the commit attest failed `package-pin-currency` (seven dev and test pins behind). `ganda repo audit --fix` bumped them. Re-run: pass, 43 passed, 0 failed, 0 warnings.
 
+### Review disposition
+
+- Rounds: 1. Effort 2, roster `general`.
+- Final counts: bug 0, suggestion 0, nit 1 (wontfix). Open 0.
+- Disposition: `accepted-exceptions`. M1 (nit) is wontfix. The new `Details` members keep `///` summaries to match every other member in both files. The task's What list does not ask for XML docs to be removed, so that is left to the repo-wide `///` removal.
+- No misread: the implementer restatement matches the task.
+- Paths: `review/review-framework.md`, `review/round-1/general.md`, `review/round-1/merged.md`, `review/disposition.md`.
+
 ### How to validate
 
 Smoke: `./bin/dev build`, then `dotnet tests/timewarp-contracts-tests/bin/Release/net11.0/timewarp-contracts-tests.dll --filter-class Details_Given_`.
 
 Expect: the build has 0 warnings and 0 errors. The class run passes 7 tests: a set `Details` value stays, a blank or omitted value is null, a raw string keeps its line break, and the catalog copies that value beside `Description` and omits it from JSON when it is null. `./bin/dev check-version` reports source `2.0.0-beta.36` ahead of NuGet `2.0.0-beta.35`.
+
+## Review
+
+- Round 1: Done
 
 ## Notes
 
