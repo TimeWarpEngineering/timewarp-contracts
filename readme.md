@@ -20,11 +20,14 @@ Source lives in `source/timewarp-contracts/`. The packed package readme is
 
 ## `[Operation]`
 
-Apply `[Operation(name, Description = ..., Group = ..., Title = ...)]` to the request class
+Apply `[Operation(name, Description = ..., Details = ..., Group = ..., Title = ...)]` to the request class
 (`Query` or `Command`).
 
 - `name` is the canonical operation name. It is not an HTTP route, a CLI pattern, or an MCP tool name.
-- `Description` is the operation summary hosts show in `--capabilities`, OpenAPI, and MCP `tools/list`.
+- `Description` is the one-line summary hosts list in `--capabilities`, OpenAPI `summary`, and MCP tool lists.
+- `Details` is the long text: OpenAPI `description`, the MCP tool description body, and CLI long help.
+  Null, empty, and whitespace mean none. A multi-line value is a C# raw string literal. Hosts keep
+  the line breaks left in that literal and do not join lines.
 - `Group` is the operation's purpose group. Segments are separated by `.` or space. Null, empty, and
   whitespace mean ungrouped. The group does not prefix the route pattern or the command name.
 - `Title` is the human-readable name hosts project to MCP `title`. Null, empty, and whitespace mean

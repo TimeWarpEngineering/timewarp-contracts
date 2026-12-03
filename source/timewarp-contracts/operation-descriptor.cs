@@ -1,11 +1,15 @@
 #region Purpose
-// One catalog entry: canonical name, purpose group, tool hints, kind, members, success type, and bindings.
+// One catalog entry: canonical name, summary, long description, purpose group, tool hints, kind, members, success type, and bindings.
 #endregion
 
 #region Design
 // ReturnType is the success type's display name. Hosts that return OneOf of that type and
 // SharedProblemDetails record the success type; the problem type is shared and is not repeated
 // on each entry. Bindings are optional and are filled by the host that owns each transport.
+// Description is the summary copied from OperationAttribute.Description. Hosts list that summary.
+// Details is the long text copied from OperationAttribute.Details: OpenAPI description, the MCP
+// tool description body, and CLI long help. Null means none. A newline in Details is a line break.
+// Hosts keep those breaks and do not join lines.
 // Group is copied from OperationAttribute.Group. Null means ungrouped. It is metadata: a host
 // does not prefix OperationDescriptor.Name, an HTTP route, or a CLI pattern with it.
 // Title, DestructiveHint, and OpenWorldHint are copied from the request: Title from
@@ -25,6 +29,12 @@ public sealed class OperationDescriptor
 
   /// <summary>Operation summary from <see cref="OperationAttribute.Description"/>.</summary>
   public string? Description { get; init; }
+
+  /// <summary>
+  /// Long text from <see cref="OperationAttribute.Details"/>. Null when the operation has none.
+  /// Hosts project it to the OpenAPI description, the MCP tool description body, and CLI long help.
+  /// </summary>
+  public string? Details { get; init; }
 
   /// <summary>
   /// Purpose group from <see cref="OperationAttribute.Group"/>. Null when the operation is ungrouped.

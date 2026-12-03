@@ -12,10 +12,13 @@ request implements (`IQuery<T>`, `ICommand`, `IIdempotentCommand`, ...) come fro
 
 ## `[Operation]`
 
-Apply `[Operation(name, Description = ..., Group = ..., Title = ...)]` to the request class (`Query` or `Command`).
+Apply `[Operation(name, Description = ..., Details = ..., Group = ..., Title = ...)]` to the request class (`Query` or `Command`).
 
 - `name` is the canonical operation name. It is not an HTTP route, a CLI pattern, or an MCP tool name.
-- `Description` is the operation summary hosts show in `--capabilities`, OpenAPI, and MCP `tools/list`.
+- `Description` is the one-line summary hosts list in `--capabilities`, OpenAPI `summary`, and MCP tool lists.
+- `Details` is the long text: OpenAPI `description`, the MCP tool description body, and CLI long help.
+  Null, empty, and whitespace mean none. A multi-line value is a C# raw string literal. Hosts keep
+  the line breaks left in that literal and do not join lines.
 - `Group` is the operation's purpose group. Segments are separated by `.` or space. Null, empty, and
   whitespace mean ungrouped. CLI, MCP, and HTTP hosts read the same value from the catalog. The group
   does not prefix the route pattern or the command name: the CLI command stays the operation name
@@ -45,7 +48,17 @@ not delete or overwrite. `[OpenWorld(false)]` states that it only touches local 
 does not apply to an `IQuery`, because that kind is read-only.
 
 ```csharp
-[Operation("notes.append", Description = "Append a note to the log.", Title = "Append note")]
+[Operation
+(
+  "notes.append",
+  Description = "Append a note to the log.",
+  Details =
+    """
+    Appends one line to the note log.
+    The id names the note.
+    """,
+  Title = "Append note"
+)]
 [Destructive(false)]
 [OpenWorld(false)]
 public sealed class AppendNoteCommand : ICommand<string> { }
@@ -95,6 +108,8 @@ projections of it, not separate schemas.
   is not repeated on each entry.
 - `OperationBindings` holds the transports a host actually binds: HTTP route and verb, CLI
   pattern, MCP tool name. A missing binding means that transport does not expose the operation.
+- `OperationDescriptor.Description` is the summary from `[Operation]`. `OperationDescriptor.Details`
+  is the long text. Null when the operation has none. Hosts keep the line breaks in `Details`.
 - `OperationDescriptor.Group` is the purpose group from `[Operation]`. Null when the operation is
   ungrouped. A host reads it as metadata (CLI `groupPath`, MCP tool filtering). This package does
   not prefix a route or a command name with it.

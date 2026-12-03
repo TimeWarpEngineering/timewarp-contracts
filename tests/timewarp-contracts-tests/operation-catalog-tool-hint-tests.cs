@@ -101,6 +101,7 @@ public class ToolHints_Given_
         {
           Name = attribute.Name,
           Description = attribute.Description,
+          Details = attribute.Details,
           Group = attribute.Group,
           Title = attribute.Title,
           DestructiveHint = destructive?.IsDestructive,
