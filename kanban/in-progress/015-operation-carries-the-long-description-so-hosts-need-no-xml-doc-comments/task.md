@@ -36,16 +36,41 @@ all read the same string.
   property is the long text (OpenAPI `description`, MCP tool description body, CLI long help).
 - A multi-line value is a C# raw string literal. State how hosts treat line breaks.
 
+## Goal (implementer restatement)
+
+`[Operation]` needs one string for the long description, so HTTP, CLI, and MCP read that text from the attribute instead of from XML documentation on the request. `Description` stays the short summary hosts list. A new nullable `Details` property holds the long text. Null or whitespace means there is no long text, the same blank rule `Group` and `Title` already use. `OperationDescriptor` gets that value in every place this library copies `Description` and `Title`. The Design region says `Description` is the summary and `Details` is the OpenAPI description, the MCP tool description body, and CLI long help. A multi-line value is a C# raw string literal, and hosts keep the line breaks left in that literal instead of joining the lines. Tests cover a set value, a blank value, and an omitted value.
+
 ## Checklist
 
-- [ ] `OperationAttribute` has the new property with the blank rule
-- [ ] `OperationDescriptor` carries it
-- [ ] The Design region states the summary / long-description mapping
-- [ ] Tests cover set, blank, and unset
+- [x] `OperationAttribute` has the new property with the blank rule
+- [x] `OperationDescriptor` carries it
+- [x] The Design region states the summary / long-description mapping
+- [x] Tests cover set, blank, and unset
 
 ## Session
 
 - Created: b4084b5f-e70f-48de-a646-6fb19da165f7 (2026-12-02)
+- Implementation: implementer walk (2026-12-03). `Details` on `OperationAttribute` and `OperationDescriptor`. Package version `2.0.0-beta.36` because `2.0.0-beta.35` is already published.
+
+## Results
+
+`OperationAttribute.Details` is the long description of an operation, and `OperationDescriptor` carries that same value beside `Description`. Null or whitespace means there is no long text, the same blank rule as `Group` and `Title`. `Description` stays the one-line summary hosts list. A multi-line value is a C# raw string literal, and hosts keep the line breaks left in that literal for the OpenAPI description, the MCP tool description body, and CLI long help. The package version is `2.0.0-beta.36`, one prerelease above the published `2.0.0-beta.35`.
+
+### Gates
+
+- `./bin/dev build` — passed, 0 warnings, 0 errors.
+- `dotnet run --file tests/timewarp-contracts-tests/operation-attribute-details-tests.cs` — not a standalone runfile (no `#if !JARIBU_MULTI` guard). File-based compile failed with CS0246 because the file belongs to the test project. CI runs the suite. Class execution: `dotnet tests/timewarp-contracts-tests/bin/Release/net11.0/timewarp-contracts-tests.dll --filter-class Details_Given_` passed, 7 succeeded, 0 failed (this file and `operation-catalog-details-tests.cs`).
+- `dotnet run --file tests/timewarp-contracts-tests/operation-catalog-details-tests.cs` — not a standalone runfile (no `#if !JARIBU_MULTI` guard). File-based compile failed with CS0246. Covered by the `Details_Given_` class run above: passed.
+- `dotnet run --file tests/timewarp-contracts-tests/operation-catalog-group-tests.cs` — not a standalone runfile (no `#if !JARIBU_MULTI` guard). File-based compile failed with CS0246. Class execution: `dotnet tests/timewarp-contracts-tests/bin/Release/net11.0/timewarp-contracts-tests.dll --filter-class Group_Given_` passed, 7 succeeded, 0 failed.
+- `dotnet run --file tests/timewarp-contracts-tests/operation-catalog-tool-hint-tests.cs` — not a standalone runfile (no `#if !JARIBU_MULTI` guard). File-based compile failed with CS0246. Class execution: `dotnet tests/timewarp-contracts-tests/bin/Release/net11.0/timewarp-contracts-tests.dll --filter-class ToolHints_Given_` passed, 4 succeeded, 0 failed.
+- `./bin/dev check-version` — source `2.0.0-beta.36`, NuGet latest `2.0.0-beta.35`, safe to release.
+- `ganda repo audit` — pass, 42 passed, 0 failed, 1 warning (`vscode-window-icon`: VS Code window-icon configuration is incomplete).
+
+### How to validate
+
+Smoke: `./bin/dev build`, then `dotnet tests/timewarp-contracts-tests/bin/Release/net11.0/timewarp-contracts-tests.dll --filter-class Details_Given_`.
+
+Expect: the build has 0 warnings and 0 errors. The class run passes 7 tests: a set `Details` value stays, a blank or omitted value is null, a raw string keeps its line break, and the catalog copies that value beside `Description` and omits it from JSON when it is null. `./bin/dev check-version` reports source `2.0.0-beta.36` ahead of NuGet `2.0.0-beta.35`.
 
 ## Notes
 
