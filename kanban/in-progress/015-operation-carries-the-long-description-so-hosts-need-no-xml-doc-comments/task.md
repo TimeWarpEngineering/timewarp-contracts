@@ -52,6 +52,7 @@ all read the same string.
 - Created: b4084b5f-e70f-48de-a646-6fb19da165f7 (2026-12-02)
 - Implementation: implementer walk (2026-12-03). `Details` on `OperationAttribute` and `OperationDescriptor`. Package version `2.0.0-beta.36` because `2.0.0-beta.35` is already published.
 - Audit fix: `ganda repo audit --fix` bumped dev and test pins in `Directory.Packages.props` (Nuru and Nuru.DevCli beta.19, Amuru and Amuru.Tools beta.12, Terminal beta.5, SourceGenerators beta.18, Jaribu.TestingPlatform beta.20). Build and the affected classes passed again.
+- Implement oracle: implemented by implementer-cursor (cursor, vendor xai, model grok-4.7-high), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-03T12:21:12Z
 
 ## Results
 
