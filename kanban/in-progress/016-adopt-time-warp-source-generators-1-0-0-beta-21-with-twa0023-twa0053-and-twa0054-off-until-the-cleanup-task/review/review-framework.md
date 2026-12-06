@@ -10,7 +10,7 @@
 
 ## Budget (by-diff)
 
-- Lines changed: 163
+- Lines changed: 96
 - Effort: 1
 - TCB hits: none
 - Roster axes: general
@@ -26,3 +26,9 @@
 - Exception: one targeted command may check one suspected bug; the finding names the command and the reason. A full build, full test run, or audit is never that command
 - A missing or thin recorded result is a finding, not a reason to run the gates
 - Prior rounds are immutable; new work goes in `round-(N+1)/`
+
+## Round 2
+
+**Date:** 2026-12-07
+**Diff scope:** delta since round 1. `b7a30ca` records the `./bin/dev test` pass and lands the round-1 review files. `9aa5cc2` adds the implement-fix session line. Product paths are unchanged in this delta (`.editorconfig`, `Directory.Packages.props`).
+**Session IDs:** Review-2 oracle session 2a5899a1-c426-4258-a775-c5c852e05ed0 (grok-4.7, general, turn cap 80, 2026-12-07). Implement-fix session 0e13920b-4191-40a0-8a19-98db417efd9c.

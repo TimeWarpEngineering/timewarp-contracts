@@ -69,11 +69,12 @@ green.
 - Review oracle: general (grok, cursor), effort 1, roster general, turn cap 80, round 1 (2026-12-07)
 - Review oracle: review by reviewer-grok (grok, vendor xai, model grok-4.7, response model grok-4.7), session b5c97cfd-e299-41b4-9e4e-9bdd37c49e04, max-turns 80, artifacts general.md, merged.md — 2026-12-06T23:26:19Z
 - Implement oracle: implement-fix-2 by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 0e13920b-4191-40a0-8a19-98db417efd9c, max-turns 500, Done — 2026-12-06T23:27:08Z
+- Review oracle: review-2 by reviewer-grok (grok, vendor xai, model grok-4.7, response model grok-4.7), session 2a5899a1-c426-4258-a775-c5c852e05ed0, max-turns 80, artifacts review/round-2/general.md, review/round-2/merged.md, review/disposition.md — 2026-12-07
 
 ## Review
 
 - Round 1: Blocked — open M1
-
+- Round 2: Done
 ## Notes
 
 Other stale pins the audit names can be bumped in the same change when they build clean.
@@ -111,6 +112,10 @@ Gates:
 
 Round 1, effort 1, roster general. `review/round-1/merged.md` opens M1 (bug): the checklist marks the tests passed, and the gate record only shows that the test project compiled during `./bin/dev build`. Disposition is not written. Open count: 1 bug. Framework: `review/review-framework.md`. Ledger: `review/round-1/merged.md`.
 
+Round 2, effort 1, roster general. Re-read the fix delta (`b7a30ca`, `9aa5cc2`). M1 is fixed: the gates record `./bin/dev test` as Passed, total 29, succeeded 29, failed 0, skipped 0, and the test project has 29 `public static Task` methods. No new findings. No build, test, or audit was re-run. Disposition: clean. Final counts: bug 1 fixed, suggestion 0, nit 0, open 0. Framework: `review/review-framework.md`. Ledger: `review/round-2/merged.md`. Disposition file: `review/disposition.md`.
+
 ## Learnings
 
 Misread: `## Goal (implementer restatement)` omits the original checklist requirement that the tests pass, and it narrows "`ganda repo audit` passes, with `package-pin-currency` green" to the named check. The test omission matches M1: the test box is checked with no recorded `./bin/dev test` run. The audit box stays open. Results say `TimeWarp.Nuru` / `TimeWarp.Nuru.DevCli` 4.0.0-beta.20 does not compile `tools/dev-cli/endpoints/workflow-release-steps.cs`, which matches the Notes rule that another stale pin is bumped when it builds clean. The numbered steps match the SourceGenerators pin and the `.editorconfig` block.
+
+Round 2: the fix pass updated the restatement so acceptance now names `./bin/dev build` and `./bin/dev test`, and `ganda repo audit` passing with `package-pin-currency` green. That matches the original checklist. No new misread. The audit checkbox stays open for the host audit node.
