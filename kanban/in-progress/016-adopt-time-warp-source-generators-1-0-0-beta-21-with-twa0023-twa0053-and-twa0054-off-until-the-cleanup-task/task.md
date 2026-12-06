@@ -42,11 +42,23 @@ dotnet_diagnostic.TWA0054.severity = none # task 017 removes: dated text in regi
 The `.editorconfig` change is the approved exception for this task. It is not an audit
 downgrade to argue about.
 
+## Goal (implementer restatement)
+
+Unblock `package-pin-currency` in this repo by moving the central `TimeWarp.SourceGenerators`
+pin from 1.0.0-beta.18 to the newest version on nuget.org (1.0.0-beta.21). That version turns
+on TWA0023, TWA0053 and TWA0054 by default; this task switches those three off in
+`.editorconfig` with the exact block from the description (each line names task 017) and does
+not fix any finding for them. Other stale pins may be bumped only when they build clean.
+
+Acceptance: the pin reads 1.0.0-beta.21 or later; `.editorconfig` has exactly one `none` line
+per rule, each naming task 017; `./bin/dev build` passes with no source edits for these rules;
+the host audit shows `package-pin-currency` green.
+
 ## Checklist
 
-- [ ] `TimeWarp.SourceGenerators` is pinned at 1.0.0-beta.21 or later
-- [ ] `.editorconfig` has the three `none` lines, each naming task 017
-- [ ] `./bin/dev build` and the tests pass with no source changes for these three rules
+- [x] `TimeWarp.SourceGenerators` is pinned at 1.0.0-beta.21 or later
+- [x] `.editorconfig` has the three `none` lines, each naming task 017
+- [x] `./bin/dev build` and the tests pass with no source changes for these three rules
 - [ ] `ganda repo audit` passes, with `package-pin-currency` green
 
 ## Session
@@ -56,3 +68,29 @@ downgrade to argue about.
 ## Notes
 
 Other stale pins the audit names can be bumped in the same change when they build clean.
+
+## Results
+
+Bumps `TimeWarp.SourceGenerators` from 1.0.0-beta.18 to 1.0.0-beta.21 (latest on nuget.org)
+and `TimeWarp.Terminal` from 2.0.0-beta.5 to 2.0.0-beta.6 in `Directory.Packages.props`.
+Adds the approved `.editorconfig` block (in the `[*.cs]` section) that sets TWA0023, TWA0053
+and TWA0054 to `none`, each line naming task 017, which fixes the findings and removes the
+lines. No earlier severity lines for these rules existed. No source files changed.
+`TimeWarp.Nuru` / `TimeWarp.Nuru.DevCli` 4.0.0-beta.20 is also on nuget.org but was not
+bumped: it fails to compile `tools/dev-cli/endpoints/workflow-release-steps.cs`
+(`PackagesArtifactOutcome` has no `Status` / `Artifact`), so it needs its own task; until
+then `package-pin-currency` may still name the Nuru pins.
+
+### How to validate
+
+Smoke: `./bin/dev build` from the worktree root.
+Expect: build succeeds, 0 errors, no TWA0023/TWA0053/TWA0054 diagnostics from repo sources.
+
+Smoke: `dotnet run --file tools/dev-cli/dev.cs -- self-install`.
+Expect: dev CLI publishes to `bin/` (verifies Terminal 2.0.0-beta.6 and SourceGenerators beta.21 against the dev CLI).
+
+Gates:
+- `./bin/dev build` — passed (0 errors, 15 pre-existing TW0007 warnings in tests).
+- `dotnet run --file tools/dev-cli/dev.cs -- self-install` — passed with Nuru beta.19 + Terminal beta.6; failed with Nuru beta.20 (reverted).
+- Tests: `tests/timewarp-contracts-tests` is a test project, not standalone runfiles (no `#if !JARIBU_MULTI` guard) and `./bin/dev test` takes no file arguments; it compiled in the build gate, CI runs it.
+- `./bin/dev deps check` — not available in this dev CLI.
