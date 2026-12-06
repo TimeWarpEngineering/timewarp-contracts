@@ -51,8 +51,9 @@ on TWA0023, TWA0053 and TWA0054 by default; this task switches those three off i
 not fix any finding for them. Other stale pins may be bumped only when they build clean.
 
 Acceptance: the pin reads 1.0.0-beta.21 or later; `.editorconfig` has exactly one `none` line
-per rule, each naming task 017; `./bin/dev build` passes with no source edits for these rules;
-the host audit shows `package-pin-currency` green.
+per rule, each naming task 017; `./bin/dev build` and `./bin/dev test` both pass with no source
+edits for these rules; `ganda repo audit` (run by the host) passes with `package-pin-currency`
+green.
 
 ## Checklist
 
@@ -65,6 +66,12 @@ the host audit shows `package-pin-currency` green.
 
 - Created: 0419ac41-8a5e-4219-b5dc-413ae12783ef (2026-12-07), filed from the jenzi session for Steven after the release-pending wave parked
 - Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 59cbb934-399a-4fa3-b084-dccc5339cc12, max-turns 500, Done — 2026-12-06T23:21:01Z
+- Review oracle: general (grok, cursor), effort 1, roster general, turn cap 80, round 1 (2026-12-07)
+- Review oracle: review by reviewer-grok (grok, vendor xai, model grok-4.7, response model grok-4.7), session b5c97cfd-e299-41b4-9e4e-9bdd37c49e04, max-turns 80, artifacts general.md, merged.md — 2026-12-06T23:26:19Z
+
+## Review
+
+- Round 1: Blocked — open M1
 
 ## Notes
 
@@ -87,11 +94,22 @@ then `package-pin-currency` may still name the Nuru pins.
 Smoke: `./bin/dev build` from the worktree root.
 Expect: build succeeds, 0 errors, no TWA0023/TWA0053/TWA0054 diagnostics from repo sources.
 
+Smoke: `./bin/dev test` from the worktree root.
+Expect: `Test run summary: Passed!`, total 29, failed 0, skipped 0.
+
 Smoke: `dotnet run --file tools/dev-cli/dev.cs -- self-install`.
 Expect: dev CLI publishes to `bin/` (verifies Terminal 2.0.0-beta.6 and SourceGenerators beta.21 against the dev CLI).
 
 Gates:
 - `./bin/dev build` — passed (0 errors, 15 pre-existing TW0007 warnings in tests).
 - `dotnet run --file tools/dev-cli/dev.cs -- self-install` — passed with Nuru beta.19 + Terminal beta.6; failed with Nuru beta.20 (reverted).
-- Tests: `tests/timewarp-contracts-tests` is a test project, not standalone runfiles (no `#if !JARIBU_MULTI` guard) and `./bin/dev test` takes no file arguments; it compiled in the build gate, CI runs it.
+- `./bin/dev test` — passed: total 29, succeeded 29, failed 0, skipped 0 (`tests/timewarp-contracts-tests` is a test project, not standalone runfiles, and this dev CLI takes no file arguments, so the whole suite ran; review round 1 M1 asked for this run).
 - `./bin/dev deps check` — not available in this dev CLI.
+
+### Review
+
+Round 1, effort 1, roster general. `review/round-1/merged.md` opens M1 (bug): the checklist marks the tests passed, and the gate record only shows that the test project compiled during `./bin/dev build`. Disposition is not written. Open count: 1 bug. Framework: `review/review-framework.md`. Ledger: `review/round-1/merged.md`.
+
+## Learnings
+
+Misread: `## Goal (implementer restatement)` omits the original checklist requirement that the tests pass, and it narrows "`ganda repo audit` passes, with `package-pin-currency` green" to the named check. The test omission matches M1: the test box is checked with no recorded `./bin/dev test` run. The audit box stays open. Results say `TimeWarp.Nuru` / `TimeWarp.Nuru.DevCli` 4.0.0-beta.20 does not compile `tools/dev-cli/endpoints/workflow-release-steps.cs`, which matches the Notes rule that another stale pin is bumped when it builds clean. The numbered steps match the SourceGenerators pin and the `.editorconfig` block.
