@@ -119,32 +119,3 @@ Round 2, effort 1, roster general. Re-read the fix delta (`b7a30ca`, `9aa5cc2`).
 Misread: `## Goal (implementer restatement)` omits the original checklist requirement that the tests pass, and it narrows "`ganda repo audit` passes, with `package-pin-currency` green" to the named check. The test omission matches M1: the test box is checked with no recorded `./bin/dev test` run. The audit box stays open. Results say `TimeWarp.Nuru` / `TimeWarp.Nuru.DevCli` 4.0.0-beta.20 does not compile `tools/dev-cli/endpoints/workflow-release-steps.cs`, which matches the Notes rule that another stale pin is bumped when it builds clean. The numbered steps match the SourceGenerators pin and the `.editorconfig` block.
 
 Round 2: the fix pass updated the restatement so acceptance now names `./bin/dev build` and `./bin/dev test`, and `ganda repo audit` passing with `package-pin-currency` green. That matches the original checklist. No new misread. The audit checkbox stays open for the host audit node.
-
-## Parked
-
-2026-12-06 at merge: PR #16 CI is red; refusing merge. check 'ci' (run 47717660385) concluded failure.
-
-```text
-ci	Run CI Pipeline	﻿2026-12-06T23:41:12.9116515Z ##[group]Run if ('pull_request' -eq 'release') {
-ci	Run CI Pipeline	2026-12-06T23:41:12.9116805Z ^[[36;1mif ('pull_request' -eq 'release') {^[[0m
-ci	Run CI Pipeline	2026-12-06T23:41:12.9117037Z ^[[36;1m  dotnet run --file tools/dev-cli/dev.cs -- workflow --api-key ""^[[0m
-ci	Run CI Pipeline	2026-12-06T23:41:12.9117255Z ^[[36;1m}^[[0m
-ci	Run CI Pipeline	2026-12-06T23:41:12.9117381Z ^[[36;1melseif ('false' -eq 'true') {^[[0m
-ci	Run CI Pipeline	2026-12-06T23:41:12.9117643Z ^[[36;1m  dotnet run --file tools/dev-cli/dev.cs -- workflow --mode release --api-key ""^[[0m
-ci	Run CI Pipeline	2026-12-06T23:41:12.9117872Z ^[[36;1m}^[[0m
-ci	Run CI Pipeline	2026-12-06T23:41:12.9117982Z ^[[36;1melse {^[[0m
-ci	Run CI Pipeline	2026-12-06T23:41:12.9118149Z ^[[36;1m  dotnet run --file tools/dev-cli/dev.cs -- workflow^[[0m
-ci	Run CI Pipeline	2026-12-06T23:41:12.9118340Z ^[[36;1m}^[[0m
-ci	Run CI Pipeline	2026-12-06T23:41:12.9118470Z ^[[36;1mexit $LASTEXITCODE^[[0m
-ci	Run CI Pipeline	2026-12-06T23:41:12.9153850Z shell: /usr/bin/pwsh -command ". '{0}'"
-ci	Run CI Pipeline	2026-12-06T23:41:12.9154044Z env:
-ci	Run CI Pipeline	2026-12-06T23:41:12.9154209Z   DOTNET_ROOT: /usr/share/dotnet
-ci	Run CI Pipeline	2026-12-06T23:41:12.9155956Z   GH_TOKEN: ***
-ci	Run CI Pipeline	2026-12-06T23:41:12.9156087Z ##[endgroup]
-ci	Run CI Pipeline	2026-12-06T23:41:32.9792293Z /home/runner/work/timewarp-contracts/timewarp-contracts/tools/dev-cli/endpoints/workflow-release-steps.cs(169,27): error CS1061: 'PackagesArtifactOutcome' does not contain a definition for 'Status' and no accessible extension method 'Status' accepting a first argument of type 'PackagesArtifactOutcome' could be found (are you missing a using directive or an assembly reference?)
-ci	Run CI Pipeline	2026-12-06T23:41:32.9796052Z /home/runner/work/timewarp-contracts/timewarp-contracts/tools/dev-cli/endpoints/workflow-release-steps.cs(175,27): error CS1061: 'PackagesArtifactOutcome' does not contain a definition for 'Status' and no accessible extension method 'Status' accepting a first argument of type 'PackagesArtifactOutcome' could be found (are you missing a using directive or an assembly reference?)
-ci	Run CI Pipeline	2026-12-06T23:41:32.9798858Z /home/runner/work/timewarp-contracts/timewarp-contracts/tools/dev-cli/endpoints/workflow-release-steps.cs(180,46): error CS1061: 'PackagesArtifactOutcome' does not contain a definition for 'Artifact' and no accessible extension method 'Artifact' accepting a first argument of type 'PackagesArtifactOutcome' could be found (are you missing a using directive or an assembly reference?)
-ci	Run CI Pipeline	2026-12-06T23:41:32.9936969Z 
-ci	Run CI Pipeline	2026-12-06T23:41:32.9941202Z The build failed. Fix the build errors and run again.
-ci	Run CI Pipeline	2026-12-06T23:41:33.1749414Z ##[error]Process completed with exit code 1.
-```
