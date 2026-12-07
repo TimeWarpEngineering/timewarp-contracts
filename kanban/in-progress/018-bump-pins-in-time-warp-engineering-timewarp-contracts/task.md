@@ -9,6 +9,42 @@ Move each pin to the released version.
 
 Version: set <Version> in source/Directory.Build.props from 2.0.0-beta.36 to 2.0.0-beta.37 in this pull request. The prerelease suffix is -beta.N, never +beta.N. The wave releases it after merge.
 
+## Goal (implementer restatement)
+
+Move the central `TimeWarp.Mediator` pin in `Directory.Packages.props` from 15.0.0-beta.10 to
+the newly released 15.0.0-beta.11, and bump the package version in
+`source/Directory.Build.props` from 2.0.0-beta.36 to 2.0.0-beta.37 (hyphen prerelease form).
+
+Acceptance criteria:
+- `Directory.Packages.props` pins `TimeWarp.Mediator` at 15.0.0-beta.11.
+- `source/Directory.Build.props` has `<Version>2.0.0-beta.37</Version>`.
+- Docs that name the Mediator version match the new pin.
+- `./bin/dev build` passes, the tests covering the library pass, and `./bin/dev deps check` passes.
+
 ## Session
 
 - Minted by ganda task wave run 20261206T211935Z-5dd746
+
+## Results
+
+Moves the central `TimeWarp.Mediator` pin in `Directory.Packages.props` from 15.0.0-beta.10 to
+15.0.0-beta.11, the version released upstream in wave 20261206T211935Z-5dd746, and bumps the
+TimeWarp.Contracts package version in `source/Directory.Build.props` from 2.0.0-beta.36 to
+2.0.0-beta.37 so the wave can release it after merge. The two readmes that name the Mediator
+dependency version (`readme.md`, `source/timewarp-contracts/readme.md`) now say 15.0.0-beta.11.
+No source code changed; the library built and its tests passed against the new Mediator.
+
+### How to validate
+
+Smoke: `./bin/dev build`, then run the test project (CI runs `./bin/dev test`).
+Expect: build succeeds with 0 errors; `project.assets.json` for `timewarp-contracts` resolves
+`TimeWarp.Mediator/15.0.0-beta.11`; all 29 tests in `timewarp-contracts-tests` pass; the packed
+version is 2.0.0-beta.37.
+
+Gate record:
+- `./bin/dev build` — passed (0 errors, 15 existing TW0007 warnings in tests).
+- `tests/timewarp-contracts-tests` — not standalone runfiles (no `#if !JARIBU_MULTI` guard; a
+  csproj test project), and this dev CLI's `test` takes no file arguments. Ran the already-built
+  test app `tests/timewarp-contracts-tests/bin/Release/net11.0/timewarp-contracts-tests` — passed,
+  29/29. CI runs the full `./bin/dev test`.
+- `./bin/dev deps check` — not available in this repo's dev CLI; skipped.

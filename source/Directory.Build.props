@@ -5,7 +5,7 @@
   <!-- Package metadata for NuGet publishing -->
   <PropertyGroup Label="Package Metadata">
     <!-- Independent prerelease line. Above the published TimeWarp.Contracts 2.0.0-beta.35. -->
-    <Version>2.0.0-beta.36</Version>
+    <Version>2.0.0-beta.37</Version>
     <Authors>TimeWarpEngineering</Authors>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
