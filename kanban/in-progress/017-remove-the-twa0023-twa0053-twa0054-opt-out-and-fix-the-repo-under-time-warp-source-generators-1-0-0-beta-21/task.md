@@ -46,6 +46,8 @@ Shipped projects do not require XML documentation comments. Task 015 already dec
 
 - Created: 0419ac41-8a5e-4219-b5dc-413ae12783ef (2026-12-07), filed from the jenzi session for Steven
 - Implement oracle: implemented by implementer-grok (grok, vendor xai, model grok-4.7, response model grok-4.7-build), session 01a25a68-465f-78f3-abb8-e416b36ff120, max-turns 500, Done — 2026-12-09T11:02:30Z
+- Review oracle: Claude Code (anthropic, model claude-opus-5-5), body tw-implementation-review, effort 3, roster general, turn cap 200, 1 round, disposition accepted-exceptions (0 open) — 2026-12-09
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session b10ddc72-d370-4f7c-8167-28d2f64371d6, max-turns 200, artifacts general.md, merged.md, disposition.md — 2026-12-09T11:04:46Z
 
 ## Results
 
@@ -68,3 +70,19 @@ Expect: no TWA0023, TWA0053, or TWA0054 diagnostics, and the contract tests pass
 - `dotnet run --file tests/timewarp-contracts-tests/operation-catalog-tool-hint-tests.cs` — not a standalone runfile (no `#if !JARIBU_MULTI`). Failed CS0234. CI runs the suite.
 - `dotnet run --file tests/timewarp-contracts-tests/tool-hint-attribute-tests.cs` — not a standalone runfile (no `#if !JARIBU_MULTI`). Failed CS0234. CI runs the suite.
 - `dotnet tests/timewarp-contracts-tests/bin/Release/net11.0/timewarp-contracts-tests.dll --filter-class Given_` — passed, 29 succeeded, 0 failed. Covers the seven edited test files.
+
+### Review disposition
+
+- Rounds: 1. Roster: general. Effort 3 (by-diff budget, 933 lines).
+- Final counts: bug 0, suggestion 0, nit 1 (wontfix). Open 0.
+- Disposition: `accepted-exceptions`. M1 (nit): the `dev.cs` header that held the `self-install` bootstrap steps
+  was deleted. It is wontfix because the `tw-dev-cli` skill documents the bootstrap and the Design region still
+  names `self-install`.
+- The reviewer checked: `TypeStemIdentifier` is the opt-out that TWA0023 supports (beta.21 readme), not a silencing.
+  The test edits are renames only, with no changed assertion or expected value. The deleted XML doc facts are already
+  in the Design regions. No XML doc file shipped before this change. No gates were re-run.
+- Paths: `review/review-framework.md`, `review/round-1/general.md`, `review/round-1/merged.md`, `review/disposition.md`.
+
+## Review
+
+- Round 1: Done
