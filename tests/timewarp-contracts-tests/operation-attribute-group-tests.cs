@@ -13,44 +13,44 @@ public class Group_Given_
 
   public static Task A_Value_Should_Keep_The_Group_And_The_Name()
   {
-    OperationAttribute attribute = new("get_symbol") { Group = "symbols" };
+    OperationAttribute operationAttribute = new("get_symbol") { Group = "symbols" };
 
-    attribute.Group.ShouldBe("symbols");
-    attribute.Name.ShouldBe("get_symbol");
+    operationAttribute.Group.ShouldBe("symbols");
+    operationAttribute.Name.ShouldBe("get_symbol");
     return Task.CompletedTask;
   }
 
   public static Task Dotted_Or_Spaced_Segments_Should_Stay_As_Written()
   {
-    OperationAttribute dotted = new("rename_symbol") { Group = "edit.symbol" };
-    OperationAttribute spaced = new("rename_parameter") { Group = "edit symbol" };
+    OperationAttribute dottedOperationAttribute = new("rename_symbol") { Group = "edit.symbol" };
+    OperationAttribute spacedOperationAttribute = new("rename_parameter") { Group = "edit symbol" };
 
-    dotted.Group.ShouldBe("edit.symbol");
-    dotted.Name.ShouldBe("rename_symbol");
-    spaced.Group.ShouldBe("edit symbol");
-    spaced.Name.ShouldBe("rename_parameter");
+    dottedOperationAttribute.Group.ShouldBe("edit.symbol");
+    dottedOperationAttribute.Name.ShouldBe("rename_symbol");
+    spacedOperationAttribute.Group.ShouldBe("edit symbol");
+    spacedOperationAttribute.Name.ShouldBe("rename_parameter");
     return Task.CompletedTask;
   }
 
   public static Task Omitted_Should_Be_Ungrouped()
   {
-    OperationAttribute attribute = new("multi_query");
+    OperationAttribute operationAttribute = new("multi_query");
 
-    attribute.Group.ShouldBeNull();
-    attribute.Name.ShouldBe("multi_query");
+    operationAttribute.Group.ShouldBeNull();
+    operationAttribute.Name.ShouldBe("multi_query");
     return Task.CompletedTask;
   }
 
   public static Task Whitespace_Should_Be_Ungrouped()
   {
-    OperationAttribute spaces = new("get_symbol") { Group = "  " };
-    OperationAttribute empty = new("get_symbol") { Group = "" };
-    OperationAttribute tabs = new("get_symbol") { Group = " \t " };
+    OperationAttribute spacesOperationAttribute = new("get_symbol") { Group = "  " };
+    OperationAttribute emptyOperationAttribute = new("get_symbol") { Group = "" };
+    OperationAttribute tabsOperationAttribute = new("get_symbol") { Group = " \t " };
 
-    spaces.Group.ShouldBeNull();
-    empty.Group.ShouldBeNull();
-    tabs.Group.ShouldBeNull();
-    spaces.Name.ShouldBe("get_symbol");
+    spacesOperationAttribute.Group.ShouldBeNull();
+    emptyOperationAttribute.Group.ShouldBeNull();
+    tabsOperationAttribute.Group.ShouldBeNull();
+    spacesOperationAttribute.Name.ShouldBe("get_symbol");
     return Task.CompletedTask;
   }
 }

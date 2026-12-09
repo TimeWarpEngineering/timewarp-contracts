@@ -23,56 +23,31 @@
 
 namespace TimeWarp.Contracts;
 
-/// <summary>
-/// Canonical name, summary, long description, purpose group, and title of an operation.
-/// Apply to the request class (<c>Query</c> or <c>Command</c>).
-/// </summary>
 [AttributeUsage(AttributeTargets.Class, AllowMultiple = false, Inherited = false)]
 public sealed class OperationAttribute : Attribute
 {
-  /// <summary>
-  /// Creates an operation marker with the canonical <paramref name="name"/>.
-  /// </summary>
-  /// <param name="name">Canonical operation name shared by every transport.</param>
-  /// <exception cref="ArgumentException">Thrown when <paramref name="name"/> is null or whitespace.</exception>
   public OperationAttribute(string name)
   {
     ArgumentException.ThrowIfNullOrWhiteSpace(name);
     Name = name;
   }
 
-  /// <summary>Canonical operation name shared by HTTP, CLI, and MCP.</summary>
   public string Name { get; }
 
-  /// <summary>One-line summary hosts list in capabilities, OpenAPI, and MCP tool lists.</summary>
   public string? Description { get; set; }
 
-  /// <summary>
-  /// Long text of the operation. Null or whitespace means none.
-  /// Hosts project it to the OpenAPI <c>description</c>, the MCP tool description body, and CLI long help.
-  /// It is not <see cref="Description"/>. A multi-line value is a raw string literal. Hosts keep its line breaks.
-  /// </summary>
   public string? Details
   {
     get => field;
     set => field = string.IsNullOrWhiteSpace(value) ? null : value;
   }
 
-  /// <summary>
-  /// Purpose group shared by every transport. Segments are separated by <c>.</c> or space.
-  /// Null or whitespace means ungrouped. Hosts read this as metadata and do not prefix the
-  /// route pattern or the command name with it.
-  /// </summary>
   public string? Group
   {
     get => field;
     set => field = string.IsNullOrWhiteSpace(value) ? null : value;
   }
 
-  /// <summary>
-  /// Human-readable title. Null or whitespace means the operation has no title.
-  /// Hosts project it to MCP <c>title</c>. It is not the canonical name and not <see cref="Description"/>.
-  /// </summary>
   public string? Title
   {
     get => field;

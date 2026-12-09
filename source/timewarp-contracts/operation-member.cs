@@ -13,26 +13,17 @@
 
 namespace TimeWarp.Contracts;
 
-/// <summary>
-/// One member of an operation request, derived by a host generator from the property declaration.
-/// </summary>
 public sealed class OperationMember
 {
-  /// <summary>Property identifier, as declared on the request.</summary>
   public required string Name { get; init; }
 
-  /// <summary>Display name of the member type, supplied by the generator.</summary>
   public required string Type { get; init; }
 
-  /// <summary>True when the caller must supply the member.</summary>
   public required bool Required { get; init; }
 
-  /// <summary>Initializer text. Omitted when the property has no initializer.</summary>
   public string? DefaultValue { get; init; }
 
-  /// <summary>Named constants when <see cref="Type"/> is an enum. Omitted otherwise.</summary>
   public IReadOnlyList<string>? AllowedValues { get; init; }
 
-  /// <summary><c>DescriptionAttribute</c> text. Omitted when the property has none.</summary>
   public string? Description { get; init; }
 }

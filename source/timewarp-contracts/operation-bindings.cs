@@ -9,15 +9,14 @@
 
 namespace TimeWarp.Contracts;
 
-/// <summary>Transport bindings for one operation. A null property means that transport is unbound.</summary>
 public sealed class OperationBindings
 {
-  /// <summary>HTTP route and verb.</summary>
+  [TypeStemIdentifier("Hosts bind this property by the transport name. The short name is the shipped contract.")]
   public HttpOperationBinding? Http { get; init; }
 
-  /// <summary>CLI route pattern.</summary>
+  [TypeStemIdentifier("Hosts bind this property by the transport name. The short name is the shipped contract.")]
   public CliOperationBinding? Cli { get; init; }
 
-  /// <summary>MCP tool name.</summary>
+  [TypeStemIdentifier("Hosts bind this property by the transport name. The short name is the shipped contract.")]
   public McpOperationBinding? Mcp { get; init; }
 }

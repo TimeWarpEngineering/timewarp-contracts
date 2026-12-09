@@ -41,7 +41,7 @@ public sealed partial class WorkflowCommand : ICommand<Unit>
     private readonly NuGetVersionService NuGetVersionService;
     private readonly IRepoConfigService RepoConfigService;
     private readonly IPackableProjectService PackableProjectService;
-    private CancellationToken Ct;
+    private CancellationToken CancellationToken;
     private string? ApiKey;
 
     public Handler
@@ -62,18 +62,18 @@ public sealed partial class WorkflowCommand : ICommand<Unit>
 
     public async ValueTask<Unit> Handle(WorkflowCommand command, CancellationToken ct)
     {
-      Ct = ct;
+      CancellationToken = ct;
       ApiKey = command.ApiKey;
 
       string? eventName = Environment.GetEnvironmentVariable("GITHUB_EVENT_NAME");
-      CiMode mode;
+      CiMode ciMode;
       try
       {
-        mode = CiModeDetector.DetermineMode(command.Mode, eventName);
+        ciMode = CiModeDetector.DetermineMode(command.Mode, eventName);
       }
-      catch (ArgumentException exception)
+      catch (ArgumentException argumentException)
       {
-        Terminal.WriteErrorLine(exception.Message);
+        Terminal.WriteErrorLine(argumentException.Message);
         Environment.ExitCode = 1;
         return Unit.Value;
       }
@@ -81,12 +81,12 @@ public sealed partial class WorkflowCommand : ICommand<Unit>
       if (string.IsNullOrEmpty(command.Mode))
       {
         string displayEventName = eventName ?? "(not set)";
-        Terminal.WriteLine($"Detected GITHUB_EVENT_NAME: {displayEventName} -> Mode: {mode}");
+        Terminal.WriteLine($"Detected GITHUB_EVENT_NAME: {displayEventName} -> Mode: {ciMode}");
       }
 
-      Terminal.WriteLine($"\nCI/CD Pipeline — Mode: {mode}\n");
+      Terminal.WriteLine($"\nCI/CD Pipeline — Mode: {ciMode}\n");
 
-      if (mode == CiMode.Release)
+      if (ciMode == CiMode.Release)
       {
         await RunReleaseAsync();
       }
@@ -109,9 +109,9 @@ public sealed partial class WorkflowCommand : ICommand<Unit>
         return;
       }
 
-      PullRequestBuildDecision decision = await PullRequestBuildClassifier.DecideAsync(repoRoot, Ct);
-      Terminal.WriteLine(decision.Message);
-      if (!decision.RequiresBuild)
+      PullRequestBuildDecision pullRequestBuildDecision = await PullRequestBuildClassifier.DecideAsync(repoRoot, CancellationToken);
+      Terminal.WriteLine(pullRequestBuildDecision.Message);
+      if (!pullRequestBuildDecision.RequiresBuild)
       {
         Terminal.WriteLine("\nPipeline SUCCEEDED (build and test skipped)".Green());
         return;
@@ -119,22 +119,22 @@ public sealed partial class WorkflowCommand : ICommand<Unit>
 
       Terminal.WriteLine("Pipeline: clean → build → test → pack\n");
 
-      if (!await RunStepAsync("Clean", new CleanCommand.Handler(Terminal, RepoCleanService).Handle(new CleanCommand(), Ct)))
+      if (!await RunStepAsync("Clean", new CleanCommand.Handler(Terminal, RepoCleanService).Handle(new CleanCommand(), CancellationToken)))
       {
         return;
       }
 
-      if (!await RunStepAsync("Build", new BuildCommand.Handler(Terminal).Handle(new BuildCommand(), Ct)))
+      if (!await RunStepAsync("Build", new BuildCommand.Handler(Terminal).Handle(new BuildCommand(), CancellationToken)))
       {
         return;
       }
 
-      if (!await RunStepAsync("Test", new TestCommand.Handler(Terminal).Handle(new TestCommand(), Ct)))
+      if (!await RunStepAsync("Test", new TestCommand.Handler(Terminal).Handle(new TestCommand(), CancellationToken)))
       {
         return;
       }
 
-      if (!await RunStepAsync("Pack", new PackCommand.Handler(Terminal, PackableProjectService).Handle(new PackCommand(), Ct)))
+      if (!await RunStepAsync("Pack", new PackCommand.Handler(Terminal, PackableProjectService).Handle(new PackCommand(), CancellationToken)))
       {
         return;
       }
