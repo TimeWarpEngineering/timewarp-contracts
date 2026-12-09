@@ -10,20 +10,13 @@
 
 namespace TimeWarp.Contracts;
 
-/// <summary>
-/// Transport-neutral catalog of operations. Hosts project it to <c>--capabilities</c>, OpenAPI, and MCP <c>tools/list</c>.
-/// </summary>
 public sealed class OperationCatalog
 {
-  /// <summary>Catalog name, typically the tool or application name.</summary>
   public string? Name { get; init; }
 
-  /// <summary>Catalog version.</summary>
   public string? Version { get; init; }
 
-  /// <summary>Catalog summary.</summary>
   public string? Description { get; init; }
 
-  /// <summary>Operations in this catalog.</summary>
   public required IReadOnlyList<OperationDescriptor> Operations { get; init; }
 }

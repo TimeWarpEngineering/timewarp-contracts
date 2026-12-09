@@ -68,13 +68,13 @@ public sealed class PackCommand : ICommand<Unit>
 
       Directory.CreateDirectory(artifactsDir);
 
-      Terminal.WriteLine($"Packable set ({packableProjects.Count}): {string.Join(", ", packableProjects.Select(project => project.PackageId))}");
+      Terminal.WriteLine($"Packable set ({packableProjects.Count}): {string.Join(", ", packableProjects.Select(packableProject => packableProject.PackageId))}");
       Terminal.WriteLine($"Output: {artifactsDir}");
 
-      foreach (PackableProject project in packableProjects)
+      foreach (PackableProject packableProject in packableProjects)
       {
-        Terminal.WriteLine($"Packing {project.PackageId} {version}...");
-        int packExit = await DotNet.Pack(project.ProjectPath)
+        Terminal.WriteLine($"Packing {packableProject.PackageId} {version}...");
+        int packExit = await DotNet.Pack(packableProject.ProjectPath)
           .WithConfiguration("Release")
           .WithOutput(artifactsDir)
           .WithWorkingDirectory(repoRoot)
@@ -83,7 +83,7 @@ public sealed class PackCommand : ICommand<Unit>
 
         if (packExit != 0)
         {
-          Terminal.WriteErrorLine($"dotnet pack failed for {project.PackageId}.".Red());
+          Terminal.WriteErrorLine($"dotnet pack failed for {packableProject.PackageId}.".Red());
           Environment.ExitCode = packExit;
           return Unit.Value;
         }
@@ -91,18 +91,18 @@ public sealed class PackCommand : ICommand<Unit>
 
       string[] actualNupkgPaths = Directory.GetFiles(artifactsDir, "*.nupkg");
       IReadOnlyList<string> actualFileNames = [.. actualNupkgPaths.Select(Path.GetFileName)!];
-      PackageSetVerification verification = CiRunPromotion.VerifyPackageSet(actualFileNames, packableProjects, version);
+      PackageSetVerification packageSetVerification = CiRunPromotion.VerifyPackageSet(actualFileNames, packableProjects, version);
 
-      if (!verification.IsMatch)
+      if (!packageSetVerification.IsMatch)
       {
-        if (verification.Missing.Count > 0)
+        if (packageSetVerification.Missing.Count > 0)
         {
-          Terminal.WriteErrorLine($"Pack failed: missing package(s): {string.Join(", ", verification.Missing)}.");
+          Terminal.WriteErrorLine($"Pack failed: missing package(s): {string.Join(", ", packageSetVerification.Missing)}.");
         }
 
-        if (verification.Unexpected.Count > 0)
+        if (packageSetVerification.Unexpected.Count > 0)
         {
-          Terminal.WriteErrorLine($"Pack failed: unexpected package(s): {string.Join(", ", verification.Unexpected)}.");
+          Terminal.WriteErrorLine($"Pack failed: unexpected package(s): {string.Join(", ", packageSetVerification.Unexpected)}.");
         }
 
         Environment.ExitCode = 1;
@@ -143,8 +143,8 @@ public sealed class PackCommand : ICommand<Unit>
         return null;
       }
 
-      XDocument document = XDocument.Load(propsPath);
-      string? value = document.Descendants("Version").FirstOrDefault()?.Value.Trim();
+      XDocument xDocument = XDocument.Load(propsPath);
+      string? value = xDocument.Descendants("Version").FirstOrDefault()?.Value.Trim();
       return string.IsNullOrWhiteSpace(value) ? null : value;
     }
   }

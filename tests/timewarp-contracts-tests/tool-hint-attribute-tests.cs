@@ -24,33 +24,33 @@ public class Given_
 
   public static Task Destructive_Without_An_Argument_Should_Be_True()
   {
-    DestructiveAttribute hint = new();
+    DestructiveAttribute destructiveAttribute = new();
 
-    hint.IsDestructive.ShouldBeTrue();
+    destructiveAttribute.IsDestructive.ShouldBeTrue();
     return Task.CompletedTask;
   }
 
   public static Task Destructive_False_Should_Stay_False()
   {
-    DestructiveAttribute hint = new(false);
+    DestructiveAttribute destructiveAttribute = new(false);
 
-    hint.IsDestructive.ShouldBeFalse();
+    destructiveAttribute.IsDestructive.ShouldBeFalse();
     return Task.CompletedTask;
   }
 
   public static Task OpenWorld_Without_An_Argument_Should_Be_True()
   {
-    OpenWorldAttribute hint = new();
+    OpenWorldAttribute openWorldAttribute = new();
 
-    hint.IsOpenWorld.ShouldBeTrue();
+    openWorldAttribute.IsOpenWorld.ShouldBeTrue();
     return Task.CompletedTask;
   }
 
   public static Task OpenWorld_False_Should_Stay_False()
   {
-    OpenWorldAttribute hint = new(false);
+    OpenWorldAttribute openWorldAttribute = new(false);
 
-    hint.IsOpenWorld.ShouldBeFalse();
+    openWorldAttribute.IsOpenWorld.ShouldBeFalse();
     return Task.CompletedTask;
   }
 
@@ -59,14 +59,14 @@ public class Given_
     typeof(DestructiveAttribute).FullName.ShouldBe("TimeWarp.Contracts.DestructiveAttribute");
     typeof(OpenWorldAttribute).FullName.ShouldBe("TimeWarp.Contracts.OpenWorldAttribute");
 
-    AttributeUsageAttribute destructiveUsage = typeof(DestructiveAttribute).GetCustomAttribute<AttributeUsageAttribute>()!;
-    AttributeUsageAttribute openWorldUsage = typeof(OpenWorldAttribute).GetCustomAttribute<AttributeUsageAttribute>()!;
-    destructiveUsage.ValidOn.ShouldBe(AttributeTargets.Class);
-    destructiveUsage.AllowMultiple.ShouldBeFalse();
-    destructiveUsage.Inherited.ShouldBeFalse();
-    openWorldUsage.ValidOn.ShouldBe(AttributeTargets.Class);
-    openWorldUsage.AllowMultiple.ShouldBeFalse();
-    openWorldUsage.Inherited.ShouldBeFalse();
+    AttributeUsageAttribute destructiveAttributeUsageAttribute = typeof(DestructiveAttribute).GetCustomAttribute<AttributeUsageAttribute>()!;
+    AttributeUsageAttribute openWorldAttributeUsageAttribute = typeof(OpenWorldAttribute).GetCustomAttribute<AttributeUsageAttribute>()!;
+    destructiveAttributeUsageAttribute.ValidOn.ShouldBe(AttributeTargets.Class);
+    destructiveAttributeUsageAttribute.AllowMultiple.ShouldBeFalse();
+    destructiveAttributeUsageAttribute.Inherited.ShouldBeFalse();
+    openWorldAttributeUsageAttribute.ValidOn.ShouldBe(AttributeTargets.Class);
+    openWorldAttributeUsageAttribute.AllowMultiple.ShouldBeFalse();
+    openWorldAttributeUsageAttribute.Inherited.ShouldBeFalse();
     return Task.CompletedTask;
   }
 

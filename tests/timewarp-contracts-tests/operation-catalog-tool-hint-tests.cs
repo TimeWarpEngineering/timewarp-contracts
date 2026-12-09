@@ -13,7 +13,7 @@ public class ToolHints_Given_
   [System.Runtime.CompilerServices.ModuleInitializer]
   internal static void Register() => RegisterTests<ToolHints_Given_>();
 
-  private static readonly JsonSerializerOptions CatalogJson = new()
+  private static readonly JsonSerializerOptions CatalogJsonSerializerOptions = new()
   {
     PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
     DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
@@ -21,13 +21,13 @@ public class ToolHints_Given_
 
   public static Task Stated_Hints_Should_Appear_Beside_The_Name()
   {
-    OperationAttribute attribute = new("notes.append")
+    OperationAttribute operationAttribute = new("notes.append")
     {
       Description = "Append a note to the log.",
       Title = "Append note"
     };
-    OperationCatalog catalog = Catalog(attribute, new DestructiveAttribute(false), new OpenWorldAttribute(false));
-    string json = JsonSerializer.Serialize(catalog, CatalogJson);
+    OperationCatalog operationCatalog = Catalog(operationAttribute, new DestructiveAttribute(false), new OpenWorldAttribute(false));
+    string json = JsonSerializer.Serialize(operationCatalog, CatalogJsonSerializerOptions);
 
     json.ShouldContain("\"name\":\"notes.append\"");
     json.ShouldContain("\"title\":\"Append note\"");
@@ -35,21 +35,21 @@ public class ToolHints_Given_
     json.ShouldContain("\"openWorldHint\":false");
     json.ShouldContain("\"pattern\":\"notes.append {id}\"");
     json.ShouldNotContain("Append note notes.append");
-    catalog.Operations[0].Title.ShouldBe("Append note");
-    catalog.Operations[0].DestructiveHint.ShouldBe(false);
-    catalog.Operations[0].OpenWorldHint.ShouldBe(false);
-    catalog.Operations[0].Bindings!.Cli!.Pattern.ShouldBe("notes.append {id}");
+    operationCatalog.Operations[0].Title.ShouldBe("Append note");
+    operationCatalog.Operations[0].DestructiveHint.ShouldBe(false);
+    operationCatalog.Operations[0].OpenWorldHint.ShouldBe(false);
+    operationCatalog.Operations[0].Bindings!.Cli!.Pattern.ShouldBe("notes.append {id}");
     return Task.CompletedTask;
   }
 
   public static Task Bare_Hint_Attributes_Should_Report_True()
   {
-    OperationAttribute attribute = new("purge_cache") { Title = "Purge cache" };
-    OperationCatalog catalog = Catalog(attribute, new DestructiveAttribute(), new OpenWorldAttribute());
-    string json = JsonSerializer.Serialize(catalog, CatalogJson);
+    OperationAttribute operationAttribute = new("purge_cache") { Title = "Purge cache" };
+    OperationCatalog operationCatalog = Catalog(operationAttribute, new DestructiveAttribute(), new OpenWorldAttribute());
+    string json = JsonSerializer.Serialize(operationCatalog, CatalogJsonSerializerOptions);
 
-    catalog.Operations[0].DestructiveHint.ShouldBe(true);
-    catalog.Operations[0].OpenWorldHint.ShouldBe(true);
+    operationCatalog.Operations[0].DestructiveHint.ShouldBe(true);
+    operationCatalog.Operations[0].OpenWorldHint.ShouldBe(true);
     json.ShouldContain("\"destructiveHint\":true");
     json.ShouldContain("\"openWorldHint\":true");
     return Task.CompletedTask;
@@ -57,14 +57,14 @@ public class ToolHints_Given_
 
   public static Task Omitted_Hints_Should_Be_Absent_From_Catalog_Output()
   {
-    OperationAttribute attribute = new("multi_query");
-    OperationCatalog catalog = Catalog(attribute, destructive: null, openWorld: null);
-    string json = JsonSerializer.Serialize(catalog, CatalogJson);
+    OperationAttribute operationAttribute = new("multi_query");
+    OperationCatalog operationCatalog = Catalog(operationAttribute, destructiveAttribute: null, openWorldAttribute: null);
+    string json = JsonSerializer.Serialize(operationCatalog, CatalogJsonSerializerOptions);
 
-    attribute.Title.ShouldBeNull();
-    catalog.Operations[0].Title.ShouldBeNull();
-    catalog.Operations[0].DestructiveHint.ShouldBeNull();
-    catalog.Operations[0].OpenWorldHint.ShouldBeNull();
+    operationAttribute.Title.ShouldBeNull();
+    operationCatalog.Operations[0].Title.ShouldBeNull();
+    operationCatalog.Operations[0].DestructiveHint.ShouldBeNull();
+    operationCatalog.Operations[0].OpenWorldHint.ShouldBeNull();
     json.ShouldContain("\"name\":\"multi_query\"");
     json.ShouldNotContain("\"title\"");
     json.ShouldNotContain("\"destructiveHint\"");
@@ -74,14 +74,14 @@ public class ToolHints_Given_
 
   public static Task A_Blank_Title_Should_Be_Absent_From_Catalog_Output()
   {
-    OperationAttribute attribute = new("notes.append") { Title = "   " };
-    OperationCatalog catalog = Catalog(attribute, new DestructiveAttribute(false), openWorld: null);
-    string json = JsonSerializer.Serialize(catalog, CatalogJson);
+    OperationAttribute operationAttribute = new("notes.append") { Title = "   " };
+    OperationCatalog operationCatalog = Catalog(operationAttribute, new DestructiveAttribute(false), openWorldAttribute: null);
+    string json = JsonSerializer.Serialize(operationCatalog, CatalogJsonSerializerOptions);
 
-    attribute.Title.ShouldBeNull();
-    catalog.Operations[0].Title.ShouldBeNull();
-    catalog.Operations[0].DestructiveHint.ShouldBe(false);
-    catalog.Operations[0].OpenWorldHint.ShouldBeNull();
+    operationAttribute.Title.ShouldBeNull();
+    operationCatalog.Operations[0].Title.ShouldBeNull();
+    operationCatalog.Operations[0].DestructiveHint.ShouldBe(false);
+    operationCatalog.Operations[0].OpenWorldHint.ShouldBeNull();
     json.ShouldContain("\"destructiveHint\":false");
     json.ShouldNotContain("\"title\"");
     json.ShouldNotContain("\"openWorldHint\"");
@@ -89,9 +89,9 @@ public class ToolHints_Given_
   }
 
   private static OperationCatalog Catalog(
-    OperationAttribute attribute,
-    DestructiveAttribute? destructive,
-    OpenWorldAttribute? openWorld) =>
+    OperationAttribute operationAttribute,
+    DestructiveAttribute? destructiveAttribute,
+    OpenWorldAttribute? openWorldAttribute) =>
     new()
     {
       Name = "roslynk",
@@ -99,19 +99,19 @@ public class ToolHints_Given_
       [
         new OperationDescriptor
         {
-          Name = attribute.Name,
-          Description = attribute.Description,
-          Details = attribute.Details,
-          Group = attribute.Group,
-          Title = attribute.Title,
-          DestructiveHint = destructive?.IsDestructive,
-          OpenWorldHint = openWorld?.IsOpenWorld,
+          Name = operationAttribute.Name,
+          Description = operationAttribute.Description,
+          Details = operationAttribute.Details,
+          Group = operationAttribute.Group,
+          Title = operationAttribute.Title,
+          DestructiveHint = destructiveAttribute?.IsDestructive,
+          OpenWorldHint = openWorldAttribute?.IsOpenWorld,
           Kind = OperationKind.Command,
           Members = [],
           ReturnType = "Response",
           Bindings = new OperationBindings
           {
-            Cli = new CliOperationBinding { Pattern = attribute.Name + " {id}" }
+            Cli = new CliOperationBinding { Pattern = operationAttribute.Name + " {id}" }
           }
         }
       ]

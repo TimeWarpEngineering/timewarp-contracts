@@ -10,9 +10,7 @@
 
 namespace TimeWarp.Contracts;
 
-/// <summary>MCP tool binding for one operation.</summary>
 public sealed class McpOperationBinding
 {
-  /// <summary>Tool name advertised by MCP <c>tools/list</c>.</summary>
   public required string ToolName { get; init; }
 }

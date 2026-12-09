@@ -5,6 +5,7 @@
 // Partial of WorkflowCommand.Handler (see workflow-command.cs). Tag pin, master
 // ancestry, CI run lookup, artifact download and nuget push each return a small
 // outcome record so RunReleaseAsync (workflow-release-command.cs) owns all messaging.
+// The package path is absolute under the repository root, so the push sets no working directory.
 #endregion
 
 namespace DevCli.Commands;
@@ -17,43 +18,43 @@ public sealed partial class WorkflowCommand
     {
       string tag = $"v{version}";
 
-      CommandOutput verifyResult = await Shell.Builder("git")
+      CommandOutput verifyCommandOutput = await Shell.Builder("git")
         .WithArguments("rev-parse", "-q", "--verify", $"refs/tags/{tag}")
         .WithNoValidation()
         .CaptureAsync(CancellationToken.None);
 
-      if (verifyResult.ExitCode != 0)
+      if (verifyCommandOutput.ExitCode != 0)
       {
-        if (!string.IsNullOrWhiteSpace(verifyResult.Stderr))
+        if (!string.IsNullOrWhiteSpace(verifyCommandOutput.Stderr))
         {
-          return new TagPinOutcome(TagPinStatus.GitError, null, null, verifyResult.Stderr.Trim());
+          return new TagPinOutcome(TagPinStatus.GitError, null, null, verifyCommandOutput.Stderr.Trim());
         }
 
         return new TagPinOutcome(TagPinStatus.NoTag, null, null, null);
       }
 
-      CommandOutput tagCommitResult = await Shell.Builder("git")
+      CommandOutput tagCommitCommandOutput = await Shell.Builder("git")
         .WithArguments("rev-parse", $"{tag}^{{commit}}")
         .WithNoValidation()
         .CaptureAsync(CancellationToken.None);
 
-      if (tagCommitResult.ExitCode != 0)
+      if (tagCommitCommandOutput.ExitCode != 0)
       {
-        return new TagPinOutcome(TagPinStatus.GitError, null, null, tagCommitResult.Stderr.Trim());
+        return new TagPinOutcome(TagPinStatus.GitError, null, null, tagCommitCommandOutput.Stderr.Trim());
       }
 
-      CommandOutput headResult = await Shell.Builder("git")
+      CommandOutput headCommandOutput = await Shell.Builder("git")
         .WithArguments("rev-parse", "HEAD")
         .WithNoValidation()
         .CaptureAsync(CancellationToken.None);
 
-      if (headResult.ExitCode != 0)
+      if (headCommandOutput.ExitCode != 0)
       {
-        return new TagPinOutcome(TagPinStatus.GitError, null, null, headResult.Stderr.Trim());
+        return new TagPinOutcome(TagPinStatus.GitError, null, null, headCommandOutput.Stderr.Trim());
       }
 
-      string tagCommit = tagCommitResult.Stdout.Trim();
-      string headCommit = headResult.Stdout.Trim();
+      string tagCommit = tagCommitCommandOutput.Stdout.Trim();
+      string headCommit = headCommandOutput.Stdout.Trim();
 
       return string.Equals(tagCommit, headCommit, StringComparison.Ordinal)
         ? new TagPinOutcome(TagPinStatus.Match, tagCommit, headCommit, null)
@@ -64,21 +65,21 @@ public sealed partial class WorkflowCommand
     {
       string masterRef = "origin/master";
 
-      CommandOutput verifyResult = await Shell.Builder("git")
+      CommandOutput verifyCommandOutput = await Shell.Builder("git")
         .WithArguments("rev-parse", "--verify", "origin/master")
         .WithNoValidation()
         .CaptureAsync(CancellationToken.None);
 
-      if (verifyResult.ExitCode != 0)
+      if (verifyCommandOutput.ExitCode != 0)
       {
         masterRef = "master";
 
-        CommandOutput fallbackVerifyResult = await Shell.Builder("git")
+        CommandOutput fallbackVerifyCommandOutput = await Shell.Builder("git")
           .WithArguments("rev-parse", "--verify", "master")
           .WithNoValidation()
           .CaptureAsync(CancellationToken.None);
 
-        if (fallbackVerifyResult.ExitCode != 0)
+        if (fallbackVerifyCommandOutput.ExitCode != 0)
         {
           return new AncestorCheckOutcome(AncestorCheckStatus.MasterUnresolvable, null);
         }
@@ -86,60 +87,60 @@ public sealed partial class WorkflowCommand
         Terminal.WriteLine("origin/master not found; using local master.");
       }
 
-      CommandOutput ancestorResult = await Shell.Builder("git")
+      CommandOutput ancestorCommandOutput = await Shell.Builder("git")
         .WithArguments("merge-base", "--is-ancestor", "HEAD", masterRef)
         .WithNoValidation()
         .CaptureAsync(CancellationToken.None);
 
-      if (ancestorResult.ExitCode == 0)
+      if (ancestorCommandOutput.ExitCode == 0)
       {
         return new AncestorCheckOutcome(AncestorCheckStatus.Ancestor, null);
       }
 
-      if (ancestorResult.ExitCode == 1)
+      if (ancestorCommandOutput.ExitCode == 1)
       {
         return new AncestorCheckOutcome(AncestorCheckStatus.NotAncestor, null);
       }
 
-      return new AncestorCheckOutcome(AncestorCheckStatus.GitError, ancestorResult.Stderr.Trim());
+      return new AncestorCheckOutcome(AncestorCheckStatus.GitError, ancestorCommandOutput.Stderr.Trim());
     }
 
     private async Task<LocateRunOutcome> LocateCiRunAsync()
     {
-      CommandOutput headResult = await Shell.Builder("git")
+      CommandOutput headCommandOutput = await Shell.Builder("git")
         .WithArguments("rev-parse", "HEAD")
         .WithNoValidation()
-        .CaptureAsync(Ct);
+        .CaptureAsync(CancellationToken);
 
-      if (headResult.ExitCode != 0)
+      if (headCommandOutput.ExitCode != 0)
       {
-        throw new InvalidOperationException($"Could not determine HEAD commit: {headResult.Stderr.Trim()}");
+        throw new InvalidOperationException($"Could not determine HEAD commit: {headCommandOutput.Stderr.Trim()}");
       }
 
-      string headSha = headResult.Stdout.Trim();
+      string headSha = headCommandOutput.Stdout.Trim();
 
-      CommandOutput runListResult;
+      CommandOutput runListCommandOutput;
       try
       {
-        runListResult = await Gh.Run().List()
+        runListCommandOutput = await Gh.Run().List()
           .WithWorkflow("workflow.yml")
           .WithCommit(headSha)
           .WithStatus("success")
           .WithJson("databaseId", "event", "headSha", "createdAt")
           .WithNoValidation()
-          .CaptureAsync(Ct);
+          .CaptureAsync(CancellationToken);
       }
       catch (System.ComponentModel.Win32Exception)
       {
         return new LocateRunOutcome(LocateRunStatus.GhUnavailable, headSha, [], null);
       }
 
-      if (runListResult.ExitCode != 0)
+      if (runListCommandOutput.ExitCode != 0)
       {
-        return new LocateRunOutcome(LocateRunStatus.GhFailed, headSha, [], runListResult.Stderr.Trim());
+        return new LocateRunOutcome(LocateRunStatus.GhFailed, headSha, [], runListCommandOutput.Stderr.Trim());
       }
 
-      List<CiRunSummary>? runs = JsonSerializer.Deserialize(runListResult.Stdout, DevCliJsonContext.Default.ListCiRunSummary);
+      List<CiRunSummary>? runs = JsonSerializer.Deserialize(runListCommandOutput.Stdout, DevCliJsonContext.Default.ListCiRunSummary);
       IReadOnlyList<CiRunSummary> candidateRuns = CiRunPromotion.OrderCandidateRuns(runs ?? [], headSha);
 
       return candidateRuns.Count == 0
@@ -152,32 +153,32 @@ public sealed partial class WorkflowCommand
       string artifactsDir = Path.Combine(repoRoot, "artifacts", "packages");
       List<ExpiredArtifactEncounter> expiredEncounters = [];
 
-      foreach (CiRunSummary run in candidateRuns)
+      foreach (CiRunSummary ciRunSummary in candidateRuns)
       {
-        CommandOutput artifactsResult = await Gh.Api($"repos/{{owner}}/{{repo}}/actions/runs/{run.DatabaseId}/artifacts")
+        CommandOutput artifactsCommandOutput = await Gh.Api($"repos/{{owner}}/{{repo}}/actions/runs/{ciRunSummary.DatabaseId}/artifacts")
           .WithNoValidation()
-          .CaptureAsync(Ct);
+          .CaptureAsync(CancellationToken);
 
-        if (artifactsResult.ExitCode != 0)
+        if (artifactsCommandOutput.ExitCode != 0)
         {
-          throw new InvalidOperationException($"Failed to list artifacts for run {run.DatabaseId}: {artifactsResult.Stderr.Trim()}");
+          throw new InvalidOperationException($"Failed to list artifacts for run {ciRunSummary.DatabaseId}: {artifactsCommandOutput.Stderr.Trim()}");
         }
 
-        RunArtifactListResponse? artifactList = JsonSerializer.Deserialize(artifactsResult.Stdout, DevCliJsonContext.Default.RunArtifactListResponse);
-        PackagesArtifactOutcome selectOutcome = CiRunPromotion.SelectPackagesArtifact(artifactList?.Artifacts ?? []);
+        RunArtifactListResponse? runArtifactListResponse = JsonSerializer.Deserialize(artifactsCommandOutput.Stdout, DevCliJsonContext.Default.RunArtifactListResponse);
+        PackagesArtifactOutcome packagesArtifactOutcome = CiRunPromotion.SelectPackagesArtifact(runArtifactListResponse?.Artifacts ?? []);
 
-        if (selectOutcome.PackagesArtifactStatus == PackagesArtifactStatus.Expired)
+        if (packagesArtifactOutcome.PackagesArtifactStatus == PackagesArtifactStatus.Expired)
         {
-          expiredEncounters.Add(new ExpiredArtifactEncounter(run.DatabaseId, run.Event, selectOutcome.ExpiredNames));
+          expiredEncounters.Add(new ExpiredArtifactEncounter(ciRunSummary.DatabaseId, ciRunSummary.Event, packagesArtifactOutcome.ExpiredNames));
           continue;
         }
 
-        if (selectOutcome.PackagesArtifactStatus == PackagesArtifactStatus.NoneMatching)
+        if (packagesArtifactOutcome.PackagesArtifactStatus == PackagesArtifactStatus.NoneMatching)
         {
           continue;
         }
 
-        RunArtifact artifact = selectOutcome.RunArtifact!;
+        RunArtifact runArtifact = packagesArtifactOutcome.RunArtifact!;
 
         if (Directory.Exists(artifactsDir))
         {
@@ -186,21 +187,21 @@ public sealed partial class WorkflowCommand
 
         Directory.CreateDirectory(artifactsDir);
 
-        Terminal.WriteLine($"Downloading artifact '{artifact.Name}' from run {run.DatabaseId} ({run.Event})...");
+        Terminal.WriteLine($"Downloading artifact '{runArtifact.Name}' from run {ciRunSummary.DatabaseId} ({ciRunSummary.Event})...");
 
-        int exitCode = await Gh.Run().Download(run.DatabaseId.ToString(CultureInfo.InvariantCulture))
-          .WithName(artifact.Name)
+        int exitCode = await Gh.Run().Download(ciRunSummary.DatabaseId.ToString(CultureInfo.InvariantCulture))
+          .WithName(runArtifact.Name)
           .WithDirectory(artifactsDir)
           .WithWorkingDirectory(repoRoot)
           .WithNoValidation()
-          .RunAsync(Ct);
+          .RunAsync(CancellationToken);
 
         if (exitCode != 0)
         {
-          throw new InvalidOperationException($"Failed to download artifact '{artifact.Name}' from run {run.DatabaseId}!");
+          throw new InvalidOperationException($"Failed to download artifact '{runArtifact.Name}' from run {ciRunSummary.DatabaseId}!");
         }
 
-        return new DownloadArtifactOutcome(DownloadArtifactStatus.Downloaded, run, artifact.Name, expiredEncounters);
+        return new DownloadArtifactOutcome(DownloadArtifactStatus.Downloaded, ciRunSummary, runArtifact.Name, expiredEncounters);
       }
 
       return new DownloadArtifactOutcome(DownloadArtifactStatus.Exhausted, null, null, expiredEncounters);
@@ -224,29 +225,28 @@ public sealed partial class WorkflowCommand
         return;
       }
 
-      foreach (PackableProject project in projects)
+      foreach (PackableProject packableProject in projects)
       {
-        string nupkgPath = Path.Combine(artifactsDir, $"{project.PackageId}.{version}.nupkg");
+        string nupkgPath = Path.Combine(artifactsDir, $"{packableProject.PackageId}.{version}.nupkg");
 
         if (!File.Exists(nupkgPath))
         {
           throw new FileNotFoundException($"Package not found: {nupkgPath}");
         }
 
-        Terminal.WriteLine($"Pushing {project.PackageId}.{version}.nupkg to NuGet.org...");
+        Terminal.WriteLine($"Pushing {packableProject.PackageId}.{version}.nupkg to NuGet.org...");
 
-        // nupkgPath is absolute (under repoRoot), so the push needs no working directory.
         int exitCode = await DotNet.NuGet()
           .Push(nupkgPath)
           .WithSource(NuGetOrgSource)
           .WithApiKey(apiKey)
           .WithSkipDuplicate()
           .WithNoValidation()
-          .RunAsync(Ct);
+          .RunAsync(CancellationToken);
 
         if (exitCode != 0)
         {
-          Terminal.WriteErrorLine($"Failed to push {project.PackageId}.".Red());
+          Terminal.WriteErrorLine($"Failed to push {packableProject.PackageId}.".Red());
           Environment.ExitCode = exitCode;
           return;
         }
@@ -263,7 +263,7 @@ public sealed partial class WorkflowCommand
       GitError
     }
 
-    private sealed record AncestorCheckOutcome(AncestorCheckStatus Status, string? Detail);
+    private sealed record AncestorCheckOutcome(AncestorCheckStatus AncestorCheckStatus, string? Detail);
 
     private enum TagPinStatus
     {
@@ -273,7 +273,7 @@ public sealed partial class WorkflowCommand
       GitError
     }
 
-    private sealed record TagPinOutcome(TagPinStatus Status, string? TagCommit, string? HeadCommit, string? Detail);
+    private sealed record TagPinOutcome(TagPinStatus TagPinStatus, string? TagCommit, string? HeadCommit, string? Detail);
 
     private enum LocateRunStatus
     {
@@ -283,7 +283,7 @@ public sealed partial class WorkflowCommand
       NoMatchingRun
     }
 
-    private sealed record LocateRunOutcome(LocateRunStatus Status, string HeadSha, IReadOnlyList<CiRunSummary> CandidateRuns, string? Detail);
+    private sealed record LocateRunOutcome(LocateRunStatus LocateRunStatus, string HeadSha, IReadOnlyList<CiRunSummary> CandidateRuns, string? Detail);
 
     private enum DownloadArtifactStatus
     {
@@ -291,7 +291,7 @@ public sealed partial class WorkflowCommand
       Exhausted
     }
 
-    private sealed record DownloadArtifactOutcome(DownloadArtifactStatus Status, CiRunSummary? Run, string? ArtifactName, IReadOnlyList<ExpiredArtifactEncounter> ExpiredEncounters);
+    private sealed record DownloadArtifactOutcome(DownloadArtifactStatus DownloadArtifactStatus, CiRunSummary? CiRunSummary, string? ArtifactName, IReadOnlyList<ExpiredArtifactEncounter> ExpiredEncounters);
 
     private sealed record ExpiredArtifactEncounter(long RunId, string Event, IReadOnlyList<string> ArtifactNames);
   }

@@ -9,12 +9,9 @@
 
 namespace TimeWarp.Contracts;
 
-/// <summary>HTTP route and verb for one operation.</summary>
 public sealed class HttpOperationBinding
 {
-  /// <summary>Route template, in the host's route syntax.</summary>
   public required string Route { get; init; }
 
-  /// <summary>HTTP method name (Get, Post, Put, Delete, Patch, Head, Options).</summary>
   public required string Verb { get; init; }
 }

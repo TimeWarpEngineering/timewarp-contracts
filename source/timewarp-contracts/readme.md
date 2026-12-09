@@ -96,7 +96,7 @@ Generators derive member metadata. This package does not reflect over request ty
 | Required | True when the property has the `required` modifier. Otherwise true when the type is non-nullable and the property has no initializer. A nullable annotation (`T?`) is not required. `required` wins over a nullable annotation and over an initializer. |
 | Default | The property initializer rendered as source text. Omitted when the property has no initializer. Generators do not invent `0`, `false`, `null`, or `default(T)`. |
 | Allowed values | When the member type is an enum, the enum's named constants in declaration order. Omitted for every other type. |
-| Description | `System.ComponentModel.DescriptionAttribute.Description` on the property. Omitted when the attribute is absent. XML documentation is not this field; HTTP OpenAPI keeps using the request's XML docs. |
+| Description | `System.ComponentModel.DescriptionAttribute.Description` on the property. Omitted when the attribute is absent. The operation's long text is `OperationAttribute.Details`, not a documentation comment. |
 
 ## Catalog
 
