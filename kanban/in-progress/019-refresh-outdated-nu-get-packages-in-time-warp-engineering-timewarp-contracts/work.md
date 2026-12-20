@@ -12,6 +12,10 @@
 - Hand-fix only the ids it reports with no code fix and the sites it leaves; do not name an id whose fix deletes text (TWA0053) — hand-fix those.
 - Edit Directory.Packages.props in this repo only.
 
+## Review
+
+- Round 1: Done
+
 ## Notes
 
 - Bumping only Nuru/Nuru.DevCli failed restore of the dev CLI with NU1605: Nuru 4.0.0-beta.26 requires
@@ -63,6 +67,18 @@ Smoke:
 - `ganda repo audit`.
   Expect: 0 failed (released-version passes at 2.0.0-beta.39).
 
+### Review disposition
+
+Round 1 (general, effort 1) was clean. There were 0 bugs, 0 suggestions and 0 nits.
+Counts by status were 0 open, 0 fixed and 0 wontfix. No exceptions or escalations.
+The package references match the central pins. The recorded CLI install, build and
+audit passed. Project tests remain for PR CI. The audit version change does not
+trigger publication on merge.
+
+See [framework](review/review-framework.md), [merged review](review/round-1/merged.md)
+and [verdict](review/round-1/verdict.json).
+
 ## Session
 
 - Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 267a44ce-e4af-4203-9c2f-471cf725ba90, max-turns 500, Done — 2026-12-20T15:37:27Z
+- Review oracle: review by reviewer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 80), artifacts verdict.json — 2026-12-20T15:38:37Z
