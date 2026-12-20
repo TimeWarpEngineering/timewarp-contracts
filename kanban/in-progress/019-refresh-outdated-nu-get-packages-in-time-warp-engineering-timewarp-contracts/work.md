@@ -62,3 +62,7 @@ Smoke:
   Expect: "Build completed successfully!" and 0 errors.
 - `ganda repo audit`.
   Expect: 0 failed (released-version passes at 2.0.0-beta.39).
+
+## Session
+
+- Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 267a44ce-e4af-4203-9c2f-471cf725ba90, max-turns 500, Done — 2026-12-20T15:37:27Z
