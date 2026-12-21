@@ -75,6 +75,12 @@ Expect:
 - the audit passes with 39 analyzer suppressions, none above the baseline
 - pull request CI runs its build jobs (the PR touches `tools/dev-cli/`)
 
+### Review disposition
+
+Round 1 (general, effort 1) was clean. No bugs, suggestions or nits were raised. All status counts are zero. The three renames preserve blob IDs and modes, and the comment points to the moved DevCli config. The recorded discovery, classification and ratchet probes cover the migration. Q10 and Q11 remain with the host and Flow 273 respectively.
+
+See [framework](review/review-framework.md), [merged review](review/round-1/merged.md) and [verdict](review/round-1/verdict.json).
+
 ## Checklist additions
 
 None.
@@ -90,3 +96,9 @@ None.
 ## Session
 
 - Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session fc7a5430-89c0-4a35-bef1-264d62e614dd, max-turns 500, Done — 2026-12-21T08:49:42Z
+- Review oracle round 1 — Codex general reviewer, effort 1, session 01a297cb-300b-7bc2-9669-639dc78ee95c, uncapped. Search helper /root/search checked tracked references.
+- Review oracle: review by reviewer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 80), artifacts verdict.json — 2026-12-21T08:50:53Z
+
+## Review
+
+- Round 1: Done
