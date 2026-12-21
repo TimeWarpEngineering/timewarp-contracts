@@ -37,6 +37,14 @@ Gates (one tree, recorded once):
 - `ganda repo audit --fix`: 45 passed, 0 failed, 0 warnings. It changed no files.
 - `ganda nuget outdated`: all packages up to date.
 
+### Review disposition
+
+Round 1 (effort 1, roster general) is not closed. One suggestion is open (M1): `readme.md` and `source/timewarp-contracts/readme.md` still name TimeWarp.Mediator 15.0.0-beta.11 while `Directory.Packages.props` pins 15.0.0-beta.13. Counts: suggestion 1 open, bug 0, nit 0. No wontfix. Disposition waits on the fix pass. The host writes `review/round-1/`. The goal restatement matches the original task, so there is no misread.
+
+## Review
+
+- Round 1: Blocked — open M1
+
 ## Notes
 
 - The test project still gets TimeWarp.Terminal 2.0.0-beta.8 indirectly, through TimeWarp.Jaribu 1.0.0-beta.23 and TimeWarp.Amuru 3.0.0-beta.15. Those packages set that version themselves, and the pin in this repo applies only to direct references (the dev CLI). That indirect version changes when Jaribu or Amuru ship a new release.
@@ -44,3 +52,5 @@ Gates (one tree, recorded once):
 ## Session
 
 - Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 9d830547-2321-4292-80c2-f7a759d8f842, max-turns 500, Done — 2026-12-21T18:37:33Z
+- Review oracle round 1: reviewer-grok (grok, effort 1, roster general), 2026-12-22. Head 7706919339ec80010880d4a41a01104fc458e034. One open suggestion (M1). Disposition waits on the fix pass.
+- Review oracle: review by reviewer-grok (grok, vendor xai, model grok-4.7, response model grok-4.7-build), session 01a299e5-69ab-7193-bec9-6e81baf3f773, max-turns 80, artifacts verdict.json — 2026-12-21T18:44:33Z
