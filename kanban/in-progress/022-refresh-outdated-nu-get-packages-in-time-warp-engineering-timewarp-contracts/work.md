@@ -14,7 +14,7 @@
 
 ## Results
 
-This change bumps the four outdated TimeWarp packages in `Directory.Packages.props`: TimeWarp.Terminal 2.0.0-beta.8 → 2.0.0-beta.9, TimeWarp.SourceGenerators 1.0.0-beta.22 → 1.0.0-beta.23, TimeWarp.Build.Tasks 2.0.1-beta.3 → 2.0.1-beta.4, and TimeWarp.Mediator 15.0.0-beta.12 → 15.0.0-beta.13. It also sets `<Version>` in `source/Directory.Build.props` from 2.0.0-beta.39 to 2.0.0-beta.40, so the wave can release one package that carries all four. The bump adds no new diagnostic ids. The only warnings in the build are 15 TW0007 warnings in `tests/timewarp-contracts-tests`, and task 016 already recorded those as existing before its change. `ganda repo fix TW0007 --dry-run` reports no code fix for them and changes 0 files. They are not new, so this task leaves them alone.
+This change bumps the four outdated TimeWarp packages in `Directory.Packages.props`: TimeWarp.Terminal 2.0.0-beta.8 → 2.0.0-beta.9, TimeWarp.SourceGenerators 1.0.0-beta.22 → 1.0.0-beta.23, TimeWarp.Build.Tasks 2.0.1-beta.3 → 2.0.1-beta.4, and TimeWarp.Mediator 15.0.0-beta.12 → 15.0.0-beta.13. It also sets `<Version>` in `source/Directory.Build.props` from 2.0.0-beta.39 to 2.0.0-beta.40, so the wave can release one package that carries all four. The bump adds no new diagnostic ids. The only warnings in the build are 15 TW0007 warnings in `tests/timewarp-contracts-tests`, and task 016 already recorded those as existing before its change. `ganda repo fix TW0007 --dry-run` reports no code fix for them and changes 0 files. They are not new, so this task leaves them alone. Both readmes (`readme.md` and the packed `source/timewarp-contracts/readme.md`) now name TimeWarp.Mediator 15.0.0-beta.13, the version this release depends on.
 
 ### How to validate
 
@@ -28,6 +28,7 @@ Expect:
 - `ganda nuget outdated` prints "All packages are up to date!".
 - The pins read Terminal 2.0.0-beta.9, SourceGenerators 1.0.0-beta.23, Build.Tasks 2.0.1-beta.4, and Mediator 15.0.0-beta.13.
 - `source/Directory.Build.props` has `<Version>2.0.0-beta.40</Version>`.
+- `grep -n 'TimeWarp.Mediator' readme.md source/timewarp-contracts/readme.md` shows 15.0.0-beta.13 in both dependency sentences.
 
 Gates (one tree, recorded once):
 - `./bin/dev build`: succeeded with 0 errors and 15 warnings, all TW0007 and all existing before this change (log `/tmp/task022-build.log`).
@@ -37,9 +38,14 @@ Gates (one tree, recorded once):
 - `ganda repo audit --fix`: 45 passed, 0 failed, 0 warnings. It changed no files.
 - `ganda nuget outdated`: all packages up to date.
 
+Fix pass 1 (review round 1 M1, readmes only):
+- `./bin/dev build`: succeeded with 0 errors and the same 15 TW0007 warnings (log `/tmp/task022-fix2-build.log`).
+- Test files: none added or edited; the change is markdown only.
+- `ganda repo audit --fix`: 45 passed, 0 failed, 0 warnings. It changed no files.
+
 ### Review disposition
 
-Round 1 (effort 1, roster general) is not closed. One suggestion is open (M1): `readme.md` and `source/timewarp-contracts/readme.md` still name TimeWarp.Mediator 15.0.0-beta.11 while `Directory.Packages.props` pins 15.0.0-beta.13. Counts: suggestion 1 open, bug 0, nit 0. No wontfix. Disposition waits on the fix pass. The host writes `review/round-1/`. The goal restatement matches the original task, so there is no misread.
+Round 1 (effort 1, roster general) is not closed. One suggestion is open (M1): `readme.md` and `source/timewarp-contracts/readme.md` still name TimeWarp.Mediator 15.0.0-beta.11 while `Directory.Packages.props` pins 15.0.0-beta.13. Counts: suggestion 1 open, bug 0, nit 0. No wontfix. Fix pass 1 fixed M1: both readmes now say 15.0.0-beta.13 (the csproj comment about 15.0.0-beta.9 dropping net10.0 stays, as history). The host writes `review/round-1/`. The goal restatement matches the original task, so there is no misread.
 
 ## Review
 
