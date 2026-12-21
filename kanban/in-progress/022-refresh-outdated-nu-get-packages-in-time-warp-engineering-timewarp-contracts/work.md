@@ -40,3 +40,7 @@ Gates (one tree, recorded once):
 ## Notes
 
 - The test project still gets TimeWarp.Terminal 2.0.0-beta.8 indirectly, through TimeWarp.Jaribu 1.0.0-beta.23 and TimeWarp.Amuru 3.0.0-beta.15. Those packages set that version themselves, and the pin in this repo applies only to direct references (the dev CLI). That indirect version changes when Jaribu or Amuru ship a new release.
+
+## Session
+
+- Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 9d830547-2321-4292-80c2-f7a759d8f842, max-turns 500, Done — 2026-12-21T18:37:33Z
