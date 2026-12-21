@@ -1,0 +1,8 @@
+{
+  "round": 1,
+  "reviewer": {
+    "profile": "reviewer-codex",
+    "model": "gpt-6.3-astra"
+  },
+  "result": {"summary":"Round 1 review is clean. All three configuration files moved with unchanged contents and modes. The updated comment uses the canonical path, and no active legacy references remain. The recorded build, audit and migration probes cover the change. I recorded the disposition in work.md and left it unstaged. Host CI and post-merge verification remain pending as planned.","oracleResult":"Done","detail":"","headCommit":"b85abd634306c8d5a407009c15f95d8bdc7a95f9","findings":[],"axes":[{"axis":"general","prose":"Verified the implementation against the original task, implementer restatement and pinned revision 2 specification. Confirmed three identical-content renames with preserved modes, three absent optional files, the permitted comment update, unchanged workflow filters and package versions, and no stale configuration references. Reviewed the recorded pre-checks, post-checks, configuration discovery, classification probes and suppression ratchet. No defects or validation gaps were found. Gates were not rerun."}],"evidence":[]}
+}
