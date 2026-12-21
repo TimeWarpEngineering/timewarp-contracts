@@ -29,3 +29,7 @@ Gates (run on this tree):
   - Expect: only files under `kanban/` change.
 - Smoke: after merge, the wave runs `dev release`.
   - Expect: TimeWarp.Contracts 2.0.0-beta.39 appears on the TimeWarp feed.
+
+## Session
+
+- Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 79286a73-f9b7-4786-94c1-711beab75a43, max-turns 500, Done — 2026-12-21T16:52:30Z
