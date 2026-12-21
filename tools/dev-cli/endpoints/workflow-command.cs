@@ -18,7 +18,7 @@
 // Push, release, dispatch, and a local run always build. workflow.yml has no
 // paths filter on pull_request, so every pull request reports CI. This repo's
 // additions to the rule (assets/logo.png is the packed icon) live in
-// .timewarp/dev.jsonc under pullRequestBuild; the rule is not copied here.
+// .tools/timewarp/dev-cli/dev.jsonc under pullRequestBuild; the rule is not copied here.
 #endregion
 
 namespace DevCli.Commands;
