@@ -2,14 +2,14 @@
 
 - Phase: boundary-review
 - Status: active
-- Next action: review boundary `core` (not started)
+- Next action: review boundary `dev-cli` (not started)
 - Snapshot: c7ae2f169 (see scope.md, Local change identity)
-- Updated: 2026-12-23 by claude-opus-5-6 / b4677666-9312-4c6b-808e-f3c0eaa8cf61
+- Updated: 2026-12-23 by claude-opus-5-6 / 0d067058-0713-427d-a8f5-0a1088068aa3
 
 ## Budgets
 | Budget | Limit | Used |
 |--------|-------|------|
-| Boundary reviews | 6 | 0 |
+| Boundary reviews | 6 | 1 |
 | Files per boundary reviewer | 40 | - |
 | Challenge rounds | 2 | 0 |
 | Debate iterations each | 3 | 0 |
@@ -18,5 +18,6 @@
 ## Checkpoints
 - 2026-12-23 workspace created by ganda repo review -> state.md, scope.md
 - 2026-12-23 inventory done, claude-opus-5-6 / b4677666-9312-4c6b-808e-f3c0eaa8cf61 -> scope.md, inventory.md, architecture.md
+- 2026-12-23 boundary core done, claude-opus-5-6 / 0d067058-0713-427d-a8f5-0a1088068aa3 -> boundaries/core/opus-0d067058-0713-427d-a8f5-0a1088068aa3.md, findings.md, coverage.md
 
 ## Failures
