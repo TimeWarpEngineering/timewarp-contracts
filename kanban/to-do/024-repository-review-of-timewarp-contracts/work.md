@@ -8,3 +8,4 @@ Review state: `repo-review/state.md`
 - 2026-12-23 boundary `core` unit: claude-opus-5-6, session 0d067058-0713-427d-a8f5-0a1088068aa3
 - 2026-12-23 boundary `dev-cli` unit: claude-opus-5-6, session 05b249e1-2661-4028-8de2-dddf0432ce57
 - 2026-12-23 boundary `repo` unit: claude-opus-5-6, session 75a10cce-e574-4ed0-9501-551d8f598df4
+- 2026-12-23 synthesis unit: claude-opus-5-6, session ce916f36-c9a0-4df0-baa3-f68fadc2bcc3

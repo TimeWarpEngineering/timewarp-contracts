@@ -17,3 +17,4 @@ One row per area. Each boundary unit adds its own rows. A boundary with no row h
 | `assets/**` | `repo` | sampled | the two SVG files were only searched for scripts and links; `logo.png` was checked for format and compared with ganda's template |
 | `documentation/**`, `skills/**` | `repo` | examined | each holds only an empty `.gitkeep` |
 | ganda templates and audit checks, and root files of sibling repositories (outside the snapshot) | `repo` | sampled | read only the checks and templates that govern this boundary, plus text searches of local checkouts |
+| Cross-boundary checks in Nuru's operation extractor, ganda's workflow template and audit checks, sibling dev CLI settings, and the `setup-dotnet` v4 source (outside the snapshot) | `x` | sampled | read only the parts that decide whether a proposed fix works; consumer claims rest on text searches of 33 local checkouts |

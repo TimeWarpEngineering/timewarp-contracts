@@ -1,10 +1,10 @@
 # Repository review state
 
-- Phase: synthesis
+- Phase: challenge
 - Status: active
-- Next action: write `synthesis.md` across boundaries `core`, `dev-cli`, and `repo` (not started)
+- Next action: challenge round 1: write `challenge/round-1/<challenger>.md` with one verdict for each of the 26 open findings, testing the corrected fixes in `synthesis.md` (not started). The challenger must not be session 0d067058, 05b249e1, 75a10cce, or ce916f36; prefer a model other than claude-opus-5-6
 - Snapshot: c7ae2f169 (see scope.md, Local change identity)
-- Updated: 2026-12-23 by claude-opus-5-6 / 75a10cce-e574-4ed0-9501-551d8f598df4
+- Updated: 2026-12-23 by claude-opus-5-6 / ce916f36-c9a0-4df0-baa3-f68fadc2bcc3
 
 ## Budgets
 | Budget | Limit | Used |
@@ -21,5 +21,6 @@
 - 2026-12-23 boundary core done, claude-opus-5-6 / 0d067058-0713-427d-a8f5-0a1088068aa3 -> boundaries/core/opus-0d067058-0713-427d-a8f5-0a1088068aa3.md, findings.md, coverage.md
 - 2026-12-23 boundary dev-cli done, claude-opus-5-6 / 05b249e1-2661-4028-8de2-dddf0432ce57 -> boundaries/dev-cli/opus-05b249e1-2661-4028-8de2-dddf0432ce57.md, findings.md, coverage.md
 - 2026-12-23 boundary repo done, claude-opus-5-6 / 75a10cce-e574-4ed0-9501-551d8f598df4 -> boundaries/repo/opus-75a10cce-e574-4ed0-9501-551d8f598df4.md, findings.md, coverage.md
+- 2026-12-23 synthesis done, claude-opus-5-6 / ce916f36-c9a0-4df0-baa3-f68fadc2bcc3 -> synthesis.md, findings.md, coverage.md
 
 ## Failures
