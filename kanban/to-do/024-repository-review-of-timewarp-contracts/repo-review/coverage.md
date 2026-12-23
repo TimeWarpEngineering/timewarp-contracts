@@ -12,3 +12,8 @@ One row per area. Each boundary unit adds its own rows. A boundary with no row h
 | `.tools/timewarp/dev-cli/dev.jsonc` | `dev-cli` | examined | read in full |
 | `TimeWarp.Nuru.DevCli` 4.0.0-beta.28 compiled content (outside the snapshot) | `dev-cli` | sampled | read only the files this boundary calls or that define its release rules |
 | Dev CLIs and workflows of sibling repositories (outside the snapshot) | `dev-cli` | sampled | text search of local checkouts, and a full diff of the `timewarp-dev-tools` release files |
+| Root files (`.editorconfig`, `.envrc`, `.gitignore`, `BannedSymbols.txt`, `Directory.Build.props`, `Directory.Packages.props`, `global.json`, `glossary.md`, `readme.md`, `timewarp-contracts.slnx`) | `repo` | examined | read all 10 files; whether the code complies with the style rules is unverified, because that takes a build |
+| `msbuild/**`, `.githooks/**`, `.tools/timewarp/ganda/**`, `.vscode/**` | `repo` | examined | read all 10 files; the hooks and `repository.props` were also compared with ganda's templates |
+| `assets/**` | `repo` | sampled | the two SVG files were only searched for scripts and links; `logo.png` was checked for format and compared with ganda's template |
+| `documentation/**`, `skills/**` | `repo` | examined | each holds only an empty `.gitkeep` |
+| ganda templates and audit checks, and root files of sibling repositories (outside the snapshot) | `repo` | sampled | read only the checks and templates that govern this boundary, plus text searches of local checkouts |
