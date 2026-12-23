@@ -1,10 +1,10 @@
 # Repository review state
 
 - Phase: challenge
-- Status: active
-- Next action: challenge round 2: write `challenge/round-2/<challenger>.md` with one verdict each for the round-1 revisions RR-core-05 and RR-dev-cli-04, testing the corrected claims in `challenge/round-1/grok-01a2a2d6-f110-7572-9400-11922f1820f4.md` (not started). The challenger must not be session 01a2a2d6, 0d067058, or 05b249e1; prefer a model other than grok-4.7 and other than claude-opus-5-6
+- Status: parked
+- Next action: operator decision needed before challenge round 2 can be written. RR-core-05 and RR-dev-cli-04 still need one verdict each, testing the corrected claims in `challenge/round-1/grok-01a2a2d6-f110-7572-9400-11922f1820f4.md`. grok-4.7 session 01a2a2e1 cannot verdict them: that model revised both in round 1 (session 01a2a2d6), and claude-opus-5-6 raised them (core session 0d067058, dev-cli session 05b249e1). Independence for both is unavailable from this session. Unblocks when a person sets Status to active and runs `ganda repo review --resume 024 --challenger-profile` with a model other than grok-4.7 and other than claude-opus-5-6. If no such reviewer will be available, say so: the next unit writes `challenge/round-2/unavailable.md`, then disposition.
 - Snapshot: c7ae2f169 (see scope.md, Local change identity)
-- Updated: 2026-12-23 by grok-4.7 / 01a2a2d6-f110-7572-9400-11922f1820f4
+- Updated: 2026-12-23 by grok-4.7 / 01a2a2e1-d471-7b31-aeab-8f28aba99c98
 
 ## Budgets
 | Budget | Limit | Used |
