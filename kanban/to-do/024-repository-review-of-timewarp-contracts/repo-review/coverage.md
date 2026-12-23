@@ -18,3 +18,5 @@ One row per area. Each boundary unit adds its own rows. A boundary with no row h
 | `documentation/**`, `skills/**` | `repo` | examined | each holds only an empty `.gitkeep` |
 | ganda templates and audit checks, and root files of sibling repositories (outside the snapshot) | `repo` | sampled | read only the checks and templates that govern this boundary, plus text searches of local checkouts |
 | Cross-boundary checks in Nuru's operation extractor, ganda's workflow template and audit checks, sibling dev CLI settings, and the `setup-dotnet` v4 source (outside the snapshot) | `x` | sampled | read only the parts that decide whether a proposed fix works; consumer claims rest on text searches of 33 local checkouts |
+
+Challenge round 1 re-read the cited locations for the 26 open findings and the neighbour files named by the five corrected fixes. No area row changed.
