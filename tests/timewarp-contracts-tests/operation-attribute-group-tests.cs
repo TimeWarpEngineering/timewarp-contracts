@@ -4,8 +4,6 @@
 
 namespace OperationAttribute_;
 
-using TimeWarp.Contracts;
-
 public class Group_Given_
 {
   [System.Runtime.CompilerServices.ModuleInitializer]

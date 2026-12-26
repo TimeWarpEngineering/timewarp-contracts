@@ -15,15 +15,15 @@
 // initializer text, omitted when absent. Allowed values are the enum's named constants in
 // declaration order. Description comes from DescriptionAttribute. See readme.md for details.
 //
+// Description, Details, Group and Title treat null, empty or whitespace-only text as absent.
+// Generators read attribute metadata without running setters, so each must apply this rule.
 // Description is the summary hosts list. It is a named argument so the constructor stays the name.
 // Details is the long text: OpenAPI description, the MCP tool description body, and CLI long help.
-// Null or whitespace means none, the same blank rule as Group and Title. Hosts copy it beside
-// Description. A multi-line value is a C# raw string literal. The compiler removes the indent
-// shared with the closing delimiter. Hosts keep the remaining line breaks and do not join lines.
-// Group is purpose metadata for every transport. Null or whitespace means ungrouped, the same
-// IsNullOrWhiteSpace rule as the name. Group never prefixes a route pattern
-// or a command name, so the CLI command stays the operation name.
-// Title is the human-readable name. Null or whitespace means no title, the same blank rule.
+// Hosts copy it beside Description. A multi-line value is a C# raw string literal. The compiler
+// removes the indent shared with the closing delimiter. Hosts keep the remaining line breaks.
+// Group is purpose metadata for every transport. It never prefixes a route pattern or a
+// command name, so the CLI command stays the operation name.
+// Title is the human-readable name.
 // Destructive and open-world stay off this attribute. A generator can see an omitted named
 // bool, but reflection reads it as false, so those two are DestructiveAttribute and
 // OpenWorldAttribute, where presence means stated for every reader.
@@ -43,7 +43,11 @@ public sealed class OperationAttribute : Attribute
 
   public string Name { get; }
 
-  public string? Description { get; set; }
+  public string? Description
+  {
+    get => field;
+    set => field = string.IsNullOrWhiteSpace(value) ? null : value;
+  }
 
   public string? Details
   {

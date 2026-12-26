@@ -4,9 +4,6 @@
 
 namespace ToolHintAttribute_;
 
-using System.Reflection;
-using TimeWarp.Contracts;
-
 public class Given_
 {
   [System.Runtime.CompilerServices.ModuleInitializer]
