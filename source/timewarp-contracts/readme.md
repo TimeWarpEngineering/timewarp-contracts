@@ -20,7 +20,7 @@ Apply `[Operation(name, Description = ..., Details = ..., Group = ..., Title = .
   Null, empty, and whitespace mean none. A multi-line value is a C# raw string literal. Hosts keep
   the line breaks left in that literal and do not join lines.
 - `Group` is the operation's purpose group. Segments are separated by `.` or space. Null, empty, and
-  whitespace mean ungrouped. CLI, MCP, and HTTP hosts read the same value from the catalog. The group
+  whitespace mean ungrouped. CLI, MCP, and HTTP hosts read the same value from `[Operation]`. The group
   does not prefix the route pattern or the command name: the CLI command stays the operation name
   (`get_symbol`, not `symbols get_symbol`).
 - `Title` is the human-readable name hosts project to MCP `title`. Null, empty, and whitespace mean
@@ -36,11 +36,11 @@ The hints belong on a request that has `[Operation]` with a name that is not bla
 generator and the endpoint emit model ignore `[Destructive]` and `[OpenWorld]` without that name.
 A reflection reader still sees the attributes.
 
-| Hint | Declaration | Catalog field | Unset |
-| --- | --- | --- | --- |
-| Title | `Title` on `[Operation]` | `OperationDescriptor.Title` | Null or whitespace |
-| Destructive | `[Destructive]`, `[Destructive(false)]` | `DestructiveHint` | Attribute absent. That is not false. MCP clients treat an omitted `destructiveHint` as true, and they read it only when the tool is not read-only |
-| Open world | `[OpenWorld]`, `[OpenWorld(false)]` | `OpenWorldHint` | Attribute absent. MCP clients treat an omitted `openWorldHint` as true |
+| Hint | Declaration | Unset |
+| --- | --- | --- |
+| Title | `Title` on `[Operation]` | Null or whitespace |
+| Destructive | `[Destructive]`, `[Destructive(false)]` | Attribute absent. That is not false. MCP clients treat an omitted `destructiveHint` as true, and they read it only when the tool is not read-only |
+| Open world | `[OpenWorld]`, `[OpenWorld(false)]` | Attribute absent. MCP clients treat an omitted `openWorldHint` as true |
 
 `[Destructive]` and `[OpenWorld]` with no argument are true. `[Destructive(true)]` is the same claim
 as a bare `[Destructive]`. `[Destructive(false)]` states that the operation only adds data: it does
@@ -75,7 +75,7 @@ bare name. Put the contracts attributes on the contract, and qualify the name
 
 ## Kind
 
-| Request implements | `OperationKind` |
+| Request implements | Derived kind |
 | --- | --- |
 | `IQuery<TResponse>` | `Query` |
 | `IIdempotentCommand` or `IIdempotentCommand<TResponse>` | `IdempotentCommand` |
@@ -83,7 +83,7 @@ bare name. Put the contracts attributes on the contract, and qualify the name
 
 Test `IIdempotentCommand` before `ICommand`. The idempotent interfaces extend the command
 interfaces, and the more specific kind wins. `IQuery<TResponse>` stands on its own.
-A request that implements none of these is omitted from the catalog.
+Generators skip requests that implement none of these interfaces.
 The HTTP verb lives on the HTTP binding, supplied by the host that owns `[ApiRoute]`.
 
 ## Member derivation
@@ -97,26 +97,6 @@ Generators derive member metadata. This package does not reflect over request ty
 | Default | The property initializer rendered as source text. Omitted when the property has no initializer. Generators do not invent `0`, `false`, `null`, or `default(T)`. |
 | Allowed values | When the member type is an enum, the enum's named constants in declaration order. Omitted for every other type. |
 | Description | `System.ComponentModel.DescriptionAttribute.Description` on the property. Omitted when the attribute is absent. The operation's long text is `OperationAttribute.Details`, not a documentation comment. |
-
-## Catalog
-
-`OperationCatalog` is the document. `--capabilities`, OpenAPI, and MCP `tools/list` are
-projections of it, not separate schemas.
-
-- `OperationDescriptor.ReturnType` is the success type's display name. Hosts that return
-  `OneOf<TSuccess, SharedProblemDetails>` record `TSuccess`. The problem type is shared and
-  is not repeated on each entry.
-- `OperationBindings` holds the transports a host actually binds: HTTP route and verb, CLI
-  pattern, MCP tool name. A missing binding means that transport does not expose the operation.
-- `OperationDescriptor.Description` is the summary from `[Operation]`. `OperationDescriptor.Details`
-  is the long text. Null when the operation has none. Hosts keep the line breaks in `Details`.
-- `OperationDescriptor.Group` is the purpose group from `[Operation]`. Null when the operation is
-  ungrouped. A host reads it as metadata (CLI `groupPath`, MCP tool filtering). This package does
-  not prefix a route or a command name with it.
-- `OperationDescriptor.Title`, `DestructiveHint`, and `OpenWorldHint` are the tool hints above.
-  Null means the request did not state that hint. A host omits null and still writes an explicit
-  false. The hints are operation facts, not `McpOperationBinding` fields, so a CLI catalog can
-  project them when MCP is unbound. They do not change the tool name.
 
 ## `IResponseRenderer<TResponse>`
 

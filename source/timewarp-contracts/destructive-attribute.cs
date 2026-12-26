@@ -12,9 +12,8 @@
 // [Destructive(true)] are the same claim. [Destructive(false)] means the operation only adds
 // data: it does not delete or overwrite.
 // MCP clients treat an omitted destructiveHint as true, and they read it only when the tool
-// is not read-only. This package stores null and does not substitute that client default.
-// readOnlyHint and idempotentHint stay on the mediator kind. Hosts copy IsDestructive onto
-// OperationDescriptor.DestructiveHint and leave that null when this attribute is absent.
+// is not read-only. Hosts omit the hint when the attribute is absent.
+// readOnlyHint and idempotentHint come from the mediator kind.
 #endregion
 
 namespace TimeWarp.Contracts;

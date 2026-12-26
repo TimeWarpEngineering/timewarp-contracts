@@ -10,7 +10,7 @@ The repository review found the problems below. This task fixes them together.
 
 ## Checklist
 
-- [ ] **RR-core-01:** The operation catalog types have no producer and no consumer.
+- [x] **RR-core-01:** The operation catalog types have no producer and no consumer.
 
 ## What to do
 
