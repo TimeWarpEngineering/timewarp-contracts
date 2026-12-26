@@ -334,3 +334,7 @@ dotnet_diagnostic.TW0007.filename = global-usings.cs
 
 # IDE0290: Use primary constructor - disabled per project preference
 dotnet_diagnostic.IDE0290.severity = none
+
+[ganda.audit]
+# Task 029: This repository has no samples to verify.
+dev-cli-capabilities.require-verify-samples = false
