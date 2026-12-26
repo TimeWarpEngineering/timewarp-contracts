@@ -27,7 +27,7 @@ Correct the package readme and make the root readme link to it.
 ## Review
 
 - Round 1: Blocked — open M1
-
+- Round 2: Done
 ## Notes
 
 Task 026 is done. Checked both readmes and the package metadata in this claim against the findings. The project packs the readme from its source directory.
@@ -48,4 +48,6 @@ The root readme now links to the packed package guide and shows how to install `
 
 - Round 1, effort 1, roster `general`: 1 suggestion open (M1), 0 bugs, 0 nits. Fixed in the documentation pass for M1.
 - M1: `source/timewarp-contracts/readme.md:35-36` previously said every timewarp-architecture generator needs a named `[Operation]`. The `[ContractState]` generator reads `[Destructive]` without it.
-- Records are in `review/review-framework.md` and `review/round-1/`.
+- Round 2, effort 1, roster `general`: M1 fixed, no new findings. Final count: 0 open, 1 suggestion fixed, 0 wontfix.
+- Disposition: clean.
+- Records are in `review/review-framework.md`, `review/round-1/`, and `review/round-2/`.
