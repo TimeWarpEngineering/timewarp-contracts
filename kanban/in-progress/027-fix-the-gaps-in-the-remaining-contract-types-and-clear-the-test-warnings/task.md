@@ -10,10 +10,10 @@ The repository review found the problems below. This task fixes them together.
 
 ## Checklist
 
-- [ ] **RR-core-02:** Constructed: `SharedProblemDetails` does not carry the framework type's JSON names.
-- [ ] **RR-core-05:** `Description` is the only text member without the blank rule.
-- [ ] **RR-core-06:** Evidence gap: nothing says why the package references `OneOf`.
-- [ ] **RR-core-07:** Test usings cause all 15 recorded build warnings.
+- [x] **RR-core-02:** Constructed: `SharedProblemDetails` does not carry the framework type's JSON names.
+- [x] **RR-core-05:** `Description` is the only text member without the blank rule.
+- [x] **RR-core-06:** Evidence gap: nothing says why the package references `OneOf`.
+- [x] **RR-core-07:** Test usings cause all 15 recorded build warnings.
 
 ## What to do
 
