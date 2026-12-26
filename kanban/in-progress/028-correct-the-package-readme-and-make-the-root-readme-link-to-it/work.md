@@ -18,6 +18,11 @@ Correct the package readme and make the root readme link to it.
 - Nuru shows `Details` in CLI help and in MCP tool descriptions. The OpenAPI-only change does not apply.
 - Check that each place still looks as described before changing it. Change only what this card names. Stop before a release.
 
+## Spec corrections
+
+- Original line from RR-core-03 in What to do — “only the timewarp-architecture generators need a named `[Operation]`.”
+- M1 narrows that requirement to the contracts and endpoint generators. The `[ContractState]` generator reads `[Destructive]` without checking the operation name.
+
 ## Review
 
 - Round 1: Blocked — open M1
@@ -28,18 +33,18 @@ Task 026 is done. Checked both readmes and the package metadata in this claim ag
 
 ## Results
 
-The root readme now links to the packed package guide and shows how to install `bin/dev`. The guide explains when the timewarp-architecture generators require a named operation and how Nuru reads hints on any endpoint class. Removed the obsolete Nuru ambiguity warning, copied Mediator versions, and stale package version comment.
+The root readme now links to the packed package guide and shows how to install `bin/dev`. The guide explains that the contracts and endpoint generators in timewarp-architecture require a named operation and how Nuru reads hints on any endpoint class. Removed the obsolete Nuru ambiguity warning, copied Mediator versions, and stale package version comment.
 
 ### How to validate
 
-- Smoke — Follow the package link from the root readme and compare the Tool hints section with the setup instructions in the root.
-- Expect — The link opens the packed guide. Only the architecture generators require a nonblank operation name for the hints. The root retains the source and test folders and lists self-install before build and test.
+- Smoke — Follow the package link from the root readme and read Tool hints, then check the setup commands in the root.
+- Expect — The link opens the packed guide. The contracts and endpoint generators require a nonblank operation name for the hints. Nuru reads them on any endpoint class. The root retains the source and test folders and lists self-install before build and test.
 - `./bin/dev build` passed with six TW0007 warnings in unchanged tests and zero errors.
-- README smoke check passed using Python to resolve the link and verify the hint wording, version removal, and setup commands. No production or test code changed, so no test files applied.
-- `ganda repo audit --fix` passed with 44 checks passed, zero failures and five warnings. The report flagged build style, the project URL (404), OIDC scope, and written paths, and noted task 027 in another worktree.
+- README smoke check passed using Python to resolve the link and verify the hint wording, version removal, and setup commands. No production or test code changed and M1 named no test files, so the fix pass reused the original build result.
+- `ganda repo audit --fix` passed with 45 checks passed, zero failures and four warnings on the M1 fix pass. The report flagged build style, the project URL (404), OIDC scope, and written paths.
 
 ### Review
 
-- Round 1, effort 1, roster `general`: 1 suggestion open (M1), 0 bugs, 0 nits. Disposition pending a fix pass.
-- M1: `source/timewarp-contracts/readme.md:35-36` says every timewarp-architecture generator needs a named `[Operation]`. The `[ContractState]` generator reads `[Destructive]` without it.
+- Round 1, effort 1, roster `general`: 1 suggestion open (M1), 0 bugs, 0 nits. Fixed in the documentation pass for M1.
+- M1: `source/timewarp-contracts/readme.md:35-36` previously said every timewarp-architecture generator needs a named `[Operation]`. The `[ContractState]` generator reads `[Destructive]` without it.
 - Records are in `review/review-framework.md` and `review/round-1/`.

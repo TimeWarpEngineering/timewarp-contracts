@@ -32,9 +32,9 @@ Apply `[Operation(name, Description = ..., Details = ..., Group = ..., Title = .
 `readOnlyHint` and `idempotentHint` come from the kind. The contract states the three hints the kind
 cannot supply. A generator reads them by metadata name.
 
-The timewarp-architecture generators read `[Destructive]` and `[OpenWorld]` only when
-`[Operation]` has a nonblank name. TimeWarp.Nuru reads these hints on any endpoint class,
-even without `[Operation]`.
+In timewarp-architecture, the contracts and endpoint generators read `[Destructive]` and
+`[OpenWorld]` only when `[Operation]` has a nonblank name. TimeWarp.Nuru reads these hints
+on any endpoint class, even without `[Operation]`.
 
 | Hint | Declaration | Unset |
 | --- | --- | --- |
