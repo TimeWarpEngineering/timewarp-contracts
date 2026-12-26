@@ -45,20 +45,16 @@ and `TimeWarp.Contracts.OpenWorldAttribute`.
 
 ## Kind
 
-| Request implements | `OperationKind` |
+| Request implements | Derived kind |
 | --- | --- |
 | `IQuery<TResponse>` | `Query` |
 | `IIdempotentCommand` or `IIdempotentCommand<TResponse>` | `IdempotentCommand` |
 | `ICommand` or `ICommand<TResponse>` | `Command` |
 
-`IIdempotentCommand` is tested before `ICommand`. A request that implements none of these is
-omitted from the catalog.
+`IIdempotentCommand` is tested before `ICommand`. Generators skip requests that implement
+none of these interfaces.
 
-## Catalog
-
-`OperationCatalog` is the document. `--capabilities`, OpenAPI, and MCP `tools/list` are
-projections of it. `OperationDescriptor.ReturnType` is the success type's display name. Hosts
-that return `OneOf<TSuccess, SharedProblemDetails>` record `TSuccess`.
+## SharedProblemDetails
 
 `SharedProblemDetails` lives in this assembly, in namespace `TimeWarp.Foundation.Types`, so
 existing callers keep that identity. It has no ASP.NET Core dependency.
