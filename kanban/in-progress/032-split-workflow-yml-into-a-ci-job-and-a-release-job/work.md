@@ -2,6 +2,7 @@
 
 - 2026-12-27, implementer-codex, task 032, uncapped.
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-26T18:06:32Z
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-6, response model claude-opus-5-6), session a0ff10c4-6e55-4df4-ba62-c1fb52e24370, max-turns 80, artifacts verdict.json — 2026-12-26T18:07:53Z
 
 ## Goal (implementer restatement)
 
@@ -16,6 +17,10 @@
 - Check `workflow-packages-read` for GitHub Packages access.
 - Check whether the nuget.org trusted-publishing policy names a GitHub environment. Run the probe after the merge.
 - Check each place against the review snapshot before changing it. Change only what this card names. Stop before a release.
+
+## Review
+
+- Round 1: Blocked — open M1
 
 ## Notes
 
@@ -33,3 +38,11 @@ Split CI and release so pull requests, pushes and merge dispatches have only rea
 - Smoke by inspecting a PR, push or merge dispatch. Expect only ci to run, with no OIDC login. In the local condition checks, published releases and confirmed release dispatches reached promotion, while missing confirmation stopped at step one.
 - After merge, dispatch workflow.yml with mode=probe. Expect only release to run, with successful NuGet login and no promotion or uploads. No live release or probe was started here.
 - `ganda repo audit --fix` passed 46 checks with zero failures. workflow-packages-read confirmed the default nuget.org feed needs no packages permission. Three advisories cover build code style, the project URL returning 404 and an unmatched _Imports.cs editorconfig pattern.
+
+### Review disposition
+
+- Round 1, effort 1, roster `general`, reviewed commit f0cf3c719c65c27560d6f3442de823d3401aa285.
+- Findings: 1 bug open (M1), 0 suggestion, 0 nit. Disposition: pending a fix pass.
+- M1: the branch merges with current master without a conflict, but the `ci` job keeps `dotnet-version: '11.0.x'` with `dotnet-quality: preview`, which undoes task 031 there. Only the `release` job gets `global-json-file: global.json`.
+- The restated goal matches the task.
+- Files: `review/review-framework.md` and `review/round-1/`.
