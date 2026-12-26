@@ -6,8 +6,8 @@
 - Challenge replies this run: 2
 - Challenge calls this run: 2 of 192
 - Verified RR-core-05 round 2: Revise gpt-6.3-astra challenge/round-2/rr-core-05.md
-- Decisions: operator decision needed before challenge round 2 can be written. RR-core-05 and RR-dev-cli-04 still need one verdict each, testing the corrected claims in `challenge/round-1/grok-01a2a2d6-f110-7572-9400-11922f1820f4.md`. grok-4.7 session 01a2a2e1 cannot verdict them: that model revised both in round 1 (session 01a2a2d6), and claude-opus-5-6 raised them (core session 0d067058, dev-cli session 05b249e1). Independence for both is unavailable from this session. Unblocks when a person sets Status to active and runs `ganda repo review --resume 024 --challenger-profile` with a model other than grok-4.7 and other than claude-opus-5-6. If no such reviewer will be available, say so: the next unit writes `challenge/round-2/unavailable.md`, then disposition.
-- Verification: awaiting RR-core-01, RR-core-02, RR-core-03, RR-core-04, RR-core-05, RR-core-06, RR-core-07, RR-core-08, RR-dev-cli-01, RR-dev-cli-02, RR-dev-cli-03, RR-dev-cli-04, RR-dev-cli-05, RR-dev-cli-06, RR-dev-cli-07, RR-dev-cli-08, RR-dev-cli-09, RR-dev-cli-10, RR-dev-cli-11, RR-dev-cli-12, RR-repo-01, RR-repo-02, RR-repo-04, RR-repo-05, RR-repo-06, RR-repo-07
+- Decisions: 3 open owner questions, none blocks the report. RR-core-01: delete the operation catalog types (default) or have Nuru produce them. RR-core-04: Nuru shows `Details` (default) or this package promises it for OpenAPI only. RR-repo-02: delete the Roslynator rules (default) or install Roslynator. Effect: recommendations use the defaults, and only the tasks from these three findings change if the owner chooses otherwise. See disposition.md, Routing.
+- Verification: complete
 - Coverage: complete
 - Delivery: incomplete
 - Correction not confirmed: 0
@@ -40,18 +40,18 @@
 - Verified RR-core-03 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2d6-f110-7572-9400-11922f1820f4.md#RR-core-03
 - Verified RR-core-02 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2d6-f110-7572-9400-11922f1820f4.md#RR-core-02
 - Verified RR-core-01 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2d6-f110-7572-9400-11922f1820f4.md#RR-core-01
-- Phase: disposition
+- Phase: recommendations
 - Status: active
-- Next action: Disposition from host Verified receipts only. Mark verification gaps unverified and continue to recommendations.
+- Next action: write recommendations.md and proposed-architecture.md from disposition.md (19 Accept, 7 Revise), using its fix notes on neighbour changes and its three owner questions. Fill the Task column in findings.md, then complete.
 - Snapshot: c7ae2f169 (see scope.md, Local change identity)
-- Updated: 2026-12-23 by grok-4.7 / 01a2a2e1-d471-7b31-aeab-8f28aba99c98
+- Updated: 2026-12-26 by claude-opus-5-6 / 949a5415-b948-4ea2-9174-3e980c43fbfa
 
 ## Budgets
 | Budget | Limit | Used |
 |--------|-------|------|
 | Boundary reviews | 6 | 3 |
 | Files per boundary reviewer | 40 | - |
-| Challenge rounds | 2 | 1 |
+| Challenge rounds | 2 | 2 |
 | Debate iterations each | 3 | 0 |
 | Launcher units per run | 24 | - |
 
@@ -63,5 +63,7 @@
 - 2026-12-23 boundary repo done, claude-opus-5-6 / 75a10cce-e574-4ed0-9501-551d8f598df4 -> boundaries/repo/opus-75a10cce-e574-4ed0-9501-551d8f598df4.md, findings.md, coverage.md
 - 2026-12-23 synthesis done, claude-opus-5-6 / ce916f36-c9a0-4df0-baa3-f68fadc2bcc3 -> synthesis.md, findings.md, coverage.md
 - 2026-12-23 challenge round 1 done, grok-4.7 / 01a2a2d6-f110-7572-9400-11922f1820f4 -> challenge/round-1/grok-01a2a2d6-f110-7572-9400-11922f1820f4.md, findings.md, coverage.md
+- 2026-12-26 challenge round 2 done, gpt-6.3-astra (reviewer-codex, session not recorded) -> challenge/round-2/rr-core-05.md, challenge/round-2/rr-dev-cli-04.md
+- 2026-12-26 disposition done, claude-opus-5-6 / 949a5415-b948-4ea2-9174-3e980c43fbfa -> disposition.md, findings.md, coverage.md
 
 ## Failures
