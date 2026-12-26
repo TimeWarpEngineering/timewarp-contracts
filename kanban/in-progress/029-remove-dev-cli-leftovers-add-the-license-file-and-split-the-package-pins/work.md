@@ -31,15 +31,15 @@ Confirmed the five findings against the claim before editing. The repository has
 
 ## Results
 
-Removed the dev CLI command that reported success without checking samples and the unused props file. The audit now reflects the absence of samples. Renamed both lambda parameters to address TWA0023, added the root Unlicense, and split the package declarations into readable lines while preserving all 13 versions.
+Removed the dev CLI command that reported success without checking samples and the unused props file. The audit now reflects the absence of samples. Renamed both lambda parameters to address TWA0023, added the root Unlicense, and put each package declaration on its own line. The `package-pin-currency` fixer in `ganda repo audit --fix` updated six TimeWarp packages. Nuru and Nuru.DevCli moved from 4.0.0-beta.28 to 4.0.0-beta.31, Amuru and Amuru.Tools from 3.0.0-beta.17 to 3.0.0-beta.18, Build.Tasks from 2.0.1-beta.4 to 2.0.1-beta.5, and Jaribu.TestingPlatform from 1.0.0-beta.25 to 1.0.0-beta.27.
 
 ### How to validate
 
 - Smoke — Run `dotnet run --file tools/dev-cli/dev.cs -- self-install` and inspect `./bin/dev --capabilities`.
 - Expect — Installation succeeded without TWA0023. The CLI listed build and test and omitted verify-samples. Confirm the warning stays absent in the PR workflow when CI runs.
-- `./bin/dev build` passed with zero warnings and zero errors.
+- `./bin/dev build` passed on `e770c5e` with zero warnings and zero errors. The restored project.assets.json files confirmed Build.Tasks beta.5, Jaribu.TestingPlatform beta.27 and both Amuru packages at beta.18.
 - `rg 'VerifySamplesCommand|NuruApp|verify-samples' tests` found no covering tests. No test files changed.
-- XML comparison against HEAD before commit confirmed that all 13 package names and versions and all three reference attribute sets were preserved.
+- M1 — The original XML comparison and build preceded the audit fixes. Comparing `cc4aa4c^` with `e770c5e` confirmed the six version changes above, seven unchanged versions, all 13 package names and all three unchanged PackageReference attribute sets. The original audit report marked `package-pin-currency` as FIXED.
 - `ganda repo audit --fix` passed, including dev-cli-capabilities. 45 checks passed and none failed. Four advisories remain for build code style, a package project URL returning 404, PR token permissions and the existing unmatched _Imports.cs pattern.
 
 ### Review
