@@ -6,10 +6,10 @@
 - Challenge replies this run: 2
 - Challenge calls this run: 2 of 192
 - Verified RR-core-05 round 2: Revise gpt-6.3-astra challenge/round-2/rr-core-05.md
-- Decisions: 3 open owner questions, none blocks the report. RR-core-01: delete the operation catalog types (default) or have Nuru produce them. RR-core-04: Nuru shows `Details` (default) or this package promises it for OpenAPI only. RR-repo-02: delete the Roslynator rules (default) or install Roslynator. Effect: recommendations use the defaults, and only the tasks from these three findings change if the owner chooses otherwise. See disposition.md, Routing.
+- Decisions: 3 open owner questions, none blocks the report (recommendations.md, Questions for the owner). RR-core-01, delete the operation catalog types (default) or have Nuru produce them: T2. RR-core-04, Nuru shows `Details` (default) or this package promises it for OpenAPI only: T4 and T11. RR-repo-02, delete the Roslynator rules (default) or install Roslynator: T6 and T12. Effect: the tasks are written for the defaults, and that table says what changes with the other answer.
 - Verification: complete
 - Coverage: complete
-- Delivery: incomplete
+- Delivery: full
 - Correction not confirmed: 0
 - Not double-checked: 0
 - Verified RR-repo-07 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2d6-f110-7572-9400-11922f1820f4.md#RR-repo-07
@@ -40,11 +40,11 @@
 - Verified RR-core-03 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2d6-f110-7572-9400-11922f1820f4.md#RR-core-03
 - Verified RR-core-02 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2d6-f110-7572-9400-11922f1820f4.md#RR-core-02
 - Verified RR-core-01 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2d6-f110-7572-9400-11922f1820f4.md#RR-core-01
-- Phase: recommendations
+- Phase: complete
 - Status: active
-- Next action: write recommendations.md and proposed-architecture.md from disposition.md (19 Accept, 7 Revise), using its fix notes on neighbour changes and its three owner questions. Fill the Task column in findings.md, then complete.
+- Next action: none for the review; the owner decides T1 to T13 in recommendations.md and answers its three questions
 - Snapshot: c7ae2f169 (see scope.md, Local change identity)
-- Updated: 2026-12-26 by claude-opus-5-6 / 949a5415-b948-4ea2-9174-3e980c43fbfa
+- Updated: 2026-12-26 by claude-opus-5-6 / fcad0cc9-ba51-4e5a-a5c1-95414a76a317
 
 ## Budgets
 | Budget | Limit | Used |
@@ -65,5 +65,6 @@
 - 2026-12-23 challenge round 1 done, grok-4.7 / 01a2a2d6-f110-7572-9400-11922f1820f4 -> challenge/round-1/grok-01a2a2d6-f110-7572-9400-11922f1820f4.md, findings.md, coverage.md
 - 2026-12-26 challenge round 2 done, gpt-6.3-astra (reviewer-codex, session not recorded) -> challenge/round-2/rr-core-05.md, challenge/round-2/rr-dev-cli-04.md
 - 2026-12-26 disposition done, claude-opus-5-6 / 949a5415-b948-4ea2-9174-3e980c43fbfa -> disposition.md, findings.md, coverage.md
+- 2026-12-26 recommendations done, claude-opus-5-6 / fcad0cc9-ba51-4e5a-a5c1-95414a76a317 -> recommendations.md, proposed-architecture.md, findings.md, coverage.md
 
 ## Failures

@@ -2,6 +2,8 @@
 
 Review state: `repo-review/state.md`
 
+Proposed tasks and owner questions: `repo-review/recommendations.md`
+
 ## Session
 
 - 2026-12-23 inventory unit: claude-opus-5-6, session b4677666-9312-4c6b-808e-f3c0eaa8cf61
@@ -12,6 +14,7 @@ Review state: `repo-review/state.md`
 - 2026-12-23 challenge round 1: grok-4.7, session 01a2a2d6-f110-7572-9400-11922f1820f4
 - 2026-12-23 challenge round 2 parked: grok-4.7, session 01a2a2e1-d471-7b31-aeab-8f28aba99c98
 - 2026-12-26 disposition unit: claude-opus-5-6, session 949a5415-b948-4ea2-9174-3e980c43fbfa
+- 2026-12-26 recommendations unit: claude-opus-5-6, session fcad0cc9-ba51-4e5a-a5c1-95414a76a317
 
 ## Review running
 

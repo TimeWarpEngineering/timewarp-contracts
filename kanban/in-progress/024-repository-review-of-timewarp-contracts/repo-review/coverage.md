@@ -23,4 +23,6 @@ Challenge round 1 re-read the cited locations for the 26 open findings and the n
 
 Challenge round 2 re-read the cited locations for RR-core-05 and RR-dev-cli-04. Disposition re-read parts of `timewarp-nuru` and `timewarp-ganda` (outside the snapshot) to see which fixes changed there. No area row changed.
 
+Recommendations read more of `timewarp-nuru` and `timewarp-ganda` (outside the snapshot): the shared release pipeline, and the templates and audit checks the tasks touch. No area row changed.
+
 - Coverage: complete
