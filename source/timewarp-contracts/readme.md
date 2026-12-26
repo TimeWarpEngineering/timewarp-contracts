@@ -6,7 +6,7 @@ TimeWarp.Nuru supplies CLI and MCP. There is no second schema.
 
 The package publishes from this repository as `TimeWarp.Contracts`, on its own version line.
 It targets `net11.0`.
-Dependencies are `TimeWarp.Mediator` (15.0.0-beta.13) and `OneOf`. The marker interfaces a
+Dependencies are `TimeWarp.Mediator` and `OneOf`. The marker interfaces a
 request implements (`IQuery<T>`, `ICommand`, `IIdempotentCommand`, ...) come from
 `TimeWarp.Mediator`.
 
@@ -32,9 +32,9 @@ Apply `[Operation(name, Description = ..., Details = ..., Group = ..., Title = .
 `readOnlyHint` and `idempotentHint` come from the kind. The contract states the three hints the kind
 cannot supply. A generator reads them by metadata name.
 
-The hints belong on a request that has `[Operation]` with a name that is not blank. The contracts
-generator and the endpoint emit model ignore `[Destructive]` and `[OpenWorld]` without that name.
-A reflection reader still sees the attributes.
+In timewarp-architecture, the contracts and endpoint generators read `[Destructive]` and
+`[OpenWorld]` only when `[Operation]` has a nonblank name. TimeWarp.Nuru reads these hints
+on any endpoint class, even without `[Operation]`.
 
 | Hint | Declaration | Unset |
 | --- | --- | --- |
@@ -67,11 +67,6 @@ public sealed class AppendNoteCommand : ICommand<string> { }
 Metadata names: `TimeWarp.Contracts.OperationAttribute` (named argument `Title`),
 `TimeWarp.Contracts.DestructiveAttribute`, and `TimeWarp.Contracts.OpenWorldAttribute`.
 The constructor parameters are `isDestructive` and `isOpenWorld`.
-
-TimeWarp.Nuru has its own `[Destructive]` and `[OpenWorld]` with the same constructors. A file that
-imports both `TimeWarp.Contracts` and `TimeWarp.Nuru` gets an ambiguous reference (CS0104) on the
-bare name. Put the contracts attributes on the contract, and qualify the name
-(`[TimeWarp.Contracts.Destructive]`) where both namespaces are in scope.
 
 ## Kind
 
