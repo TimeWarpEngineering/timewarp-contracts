@@ -1,0 +1,26 @@
+## Session
+
+- Implementation: 01a2b38a-db8e-77f3-8de2-b0badaaa8d63 (2026-12-27)
+
+## Goal (implementer restatement)
+
+Enforce the code style in the build and fail on warnings.
+
+- RR-repo-01: The build does not enforce the code style, and no warning fails it.
+- Check that each place still looks as described before changing it.
+- Set `EnforceCodeStyleInBuild` and `TreatWarningsAsErrors` in the root `Directory.Build.props`.
+- Build the solution, then `dev.cs`.
+- Add only the `IDE` rules reported on that package source to `NoWarn` in `tools/dev-cli/Directory.Build.props`.
+- Fix what the build reports on this repository's own code.
+- Change only what this card names. Stop before a release.
+
+## Results
+
+The root build now enforces the repository's code style and treats warnings as errors. The CLI build caught two IDE2003 violations in the build and test commands. Both now separate the early return block from the repository root assignment with a blank line. No new IDE diagnostics came from DevCli package source, so the suppression list and baseline are unchanged.
+
+### How to validate
+
+- Smoke with SDK 11.0.101 by running `./bin/dev build`. Expect the Release library and test projects to compile cleanly. Both the initial and final builds passed with zero warnings and zero errors.
+- `dotnet run --file tools/dev-cli/dev.cs -- --capabilities` initially failed with IDE2003 at build-command.cs:50 and test-command.cs:52, confirming that style warnings fail compilation. After the fixes, `dotnet run --file tools/dev-cli/dev.cs -- self-install` compiled and installed the CLI successfully.
+- Run `./bin/dev --capabilities` and expect both build and test commands. Both were present. No test files changed and `rg 'BuildCommand|TestCommand' tests` found no covering files. CI runs the full suite.
+- `ganda repo audit --fix` passed with 45 checks passed, 0 failed and 4 warnings reported. The output mentioned task 032 in another worktree, a package project URL returning 404, workflow OIDC permissions and one unmatched path. No files changed during audit.
