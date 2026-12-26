@@ -12,7 +12,7 @@ The repository review found the problems below. This task fixes them together.
 
 ## Checklist
 
-- [ ] **RR-repo-01:** The build does not enforce the code style, and no warning fails it.
+- [x] **RR-repo-01:** The build does not enforce the code style, and no warning fails it.
 
 ## What to do
 
