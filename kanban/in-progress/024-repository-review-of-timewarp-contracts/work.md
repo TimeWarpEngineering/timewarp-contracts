@@ -22,20 +22,20 @@ Proposed tasks and owner questions: `repo-review/recommendations.md`
 
 | Should the eight operation catalog types be deleted, or should Nuru produce them and retire its own `CapabilitiesResponse`? | Delete them. Nothing outside this repository's tests uses them. | Turn down T2. T3 and T4 can then start without it, and T11 loses its comment cleanup. The Nuru work needs its own task, because it changes a published wire format. | T2 |
 
-Answer:
+Answer: The eight operation catalog types are deleted. (suggested answer, taken on Steven's request of 2026-12-26)
 
 ### Owner question
 
 | Should Nuru show `Details` in CLI help and MCP tool descriptions, or should this package promise it for OpenAPI only? | Nuru shows it. | T4 also corrects the text here, and T11 loses its `Details` part. | T4, T11 |
 
-Answer:
+Answer: Nuru shows `Details` in CLI help and in MCP tool descriptions. (suggested answer, taken on Steven's request of 2026-12-26)
 
 ### Owner question
 
 | Should the Roslynator rules in `.editorconfig` be deleted, or should the Roslynator packages be installed? | Delete them. | T6 and T12 add the packages and keep the rules. Do T6 before T9, because the rules will then report on this code and on the dev CLI's package source. | T6, T12 |
 
-Answer:
+Answer: The Roslynator rules in `.editorconfig` are deleted. (suggested answer, taken on Steven's request of 2026-12-26)
 
 ## Blocked
 
-waiting on Steven: 13 recommendations to decide
+waiting on Steven: decisions recorded, ready to close
