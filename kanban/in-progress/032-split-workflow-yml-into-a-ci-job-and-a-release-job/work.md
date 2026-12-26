@@ -17,6 +17,7 @@
 - Check `workflow-packages-read` for GitHub Packages access.
 - Check whether the nuget.org trusted-publishing policy names a GitHub environment. Run the probe after the merge.
 - Check each place against the review snapshot before changing it. Change only what this card names. Stop before a release.
+- M1 – Use `global-json-file: global.json` in both Setup .NET 11 steps and preserve task 031’s released SDK selection.
 
 ## Review
 
@@ -29,9 +30,15 @@
 
 ## Results
 
-Split CI and release so pull requests, pushes and merge dispatches have only read access to contents. The release job checks manual confirmation before checkout or login, keeps probes separate from promotion, and supplies the temporary NuGet key only through the promotion step's environment. Coverage and package uploads stay in CI.
+Split CI and release so pull requests, pushes and merge dispatches have only read access to contents. The release job checks manual confirmation before checkout or login, keeps probes separate from promotion, and supplies the temporary NuGet key only through the promotion step's environment. Coverage and package uploads stay in CI. Both jobs install the released .NET SDK specified by global.json.
 
 ### How to validate
+
+- M1 fix pass – `dotnet --version` selected 11.0.101 and `./bin/dev build` passed with zero warnings and errors. No test files changed or were named in M1.
+- PyYAML verified exactly one setup-dotnet step per job with only `global-json-file: global.json`. The SDK file matches origin/master byte for byte. The host opens the PR later. Check its ci setup log for a released 11.0 SDK.
+- `ganda repo audit --fix` passed 46 checks with zero failures and the same three warnings as the initial run.
+
+Initial implementation checks
 
 - `./bin/dev build` passed with zero warnings and errors. No test files or executable C# changed. The dev CLI comment now describes the key source and `dotnet run --file tools/dev-cli/dev.cs -- self-install` succeeded.
 - `actionlint .github/workflows/workflow.yml` passed with v1.7.12. A local PyYAML check verified both permission sets, unchanged coverage configuration and seven routing cases.
@@ -42,7 +49,7 @@ Split CI and release so pull requests, pushes and merge dispatches have only rea
 ### Review disposition
 
 - Round 1, effort 1, roster `general`, reviewed commit f0cf3c719c65c27560d6f3442de823d3401aa285.
-- Findings: 1 bug open (M1), 0 suggestion, 0 nit. Disposition: pending a fix pass.
+- Findings: 1 bug open (M1), 0 suggestion, 0 nit. M1 addressed in the fix pass by copying the SDK settings from origin/master and updating both jobs without merging.
 - M1: the branch merges with current master without a conflict, but the `ci` job keeps `dotnet-version: '11.0.x'` with `dotnet-quality: preview`, which undoes task 031 there. Only the `release` job gets `global-json-file: global.json`.
 - The restated goal matches the task.
 - Files: `review/review-framework.md` and `review/round-1/`.

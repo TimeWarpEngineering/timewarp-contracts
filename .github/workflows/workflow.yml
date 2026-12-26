@@ -50,8 +50,7 @@ jobs:
       - name: Setup .NET 11
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '11.0.x'
-          dotnet-quality: preview
+          global-json-file: global.json
 
       - name: Run CI Pipeline
         env:
@@ -97,8 +96,7 @@ jobs:
       - name: Setup .NET 11
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '11.0.x'
-          dotnet-quality: preview
+          global-json-file: global.json
 
       - name: NuGet login (OIDC Trusted Publishing)
         id: nuget-login
