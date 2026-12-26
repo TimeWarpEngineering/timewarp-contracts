@@ -15,6 +15,11 @@
 
 - Task 026 implementation in the claimed worktree.
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-26T17:34:25Z
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-6, response model claude-opus-5-6), session 56489c2e-0ed1-41dd-a556-1eeea5165640, max-turns 120, artifacts verdict.json — 2026-12-26T17:36:06Z
+
+## Review
+
+- Round 1: Done
 
 ## Notes
 
@@ -23,6 +28,15 @@ The org checkout search found no active C# producer or consumer. Nuru mentions t
 ## Results
 
 Removed the eight unused public catalog types, their internal marker and three catalog test files from the prerelease package and its tests. Preserved the mediator kind precedence and member derivation rules in the operation attribute and package documentation. Both readmes now describe the remaining contracts directly.
+
+### Review disposition
+
+- Round 1, effort 2, roster `general`. Reviewed commit ea7a30fb66df7ed29772fe036973b02acef82eac.
+- Disposition: `clean`. Findings: 0 bug, 0 suggestion, 0 nit.
+- The restated goal matches the task. No misread.
+- The review repeated the search of the org master checkouts and found no code that uses the eight types.
+- Follow-up in other repositories, outside this card: prose still names the deleted types. The `tw-web-api-contracts` skill (`references/neutral-operations.md:57,70` in timewarp-architecture and timewarp-dev-tools-app) tells hosts how to fill `OperationCatalog`. Nuru names `CliOperationBinding` in `neutral-contracts.md:101`, `nuru-cli-binding-attribute.cs:6` and `operation-endpoint-extractor.cs:18`. The package page in timewarp-software also names deleted types.
+- Files: `review/review-framework.md` and `review/round-1/`, written by the host.
 
 ### How to validate
 
