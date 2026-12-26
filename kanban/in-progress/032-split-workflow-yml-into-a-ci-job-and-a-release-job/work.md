@@ -1,0 +1,34 @@
+## Session
+
+- 2026-12-27, implementer-codex, task 032, uncapped.
+
+## Goal (implementer restatement)
+
+- Split `workflow.yml` into a CI job and a release job.
+- RR-dev-cli-10 – Fix every CI run being able to request a publishing token.
+- RR-dev-cli-11 – Remove the repeated release condition and coverage warning on every release.
+- Keep the job name `ci` for pull requests, pushes, and dispatch with `mode=merge`, with `contents: read`.
+- Run `release` for published releases and dispatch with `mode=release` or `mode=probe`, with `contents: read`, `actions: read`, `id-token: write`.
+- Keep the break-glass confirmation as the first step of the release job.
+- Pass the key as `NUGET_API_KEY` in the step's `env` and pass the dispatch mode through.
+- Leave the coverage step as ganda's policy wrote it, in the `ci` job.
+- Check `workflow-packages-read` for GitHub Packages access.
+- Check whether the nuget.org trusted-publishing policy names a GitHub environment. Run the probe after the merge.
+- Check each place against the review snapshot before changing it. Change only what this card names. Stop before a release.
+
+## Notes
+
+- Confirmed the shared job permissions, repeated conditions and unconditional successful-run coverage upload. PushPackagesAsync already reads NUGET_API_KEY.
+- The nuget.org policy page redirected to sign-in. GitHub lists zero repository environments and release run 50873994754 succeeded with the existing workflow. Preserve the existing environment selection and verify with the post-merge probe.
+
+## Results
+
+Split CI and release so pull requests, pushes and merge dispatches have only read access to contents. The release job checks manual confirmation before checkout or login, keeps probes separate from promotion, and supplies the temporary NuGet key only through the promotion step's environment. Coverage and package uploads stay in CI.
+
+### How to validate
+
+- `./bin/dev build` passed with zero warnings and errors. No test files or executable C# changed. The dev CLI comment now describes the key source and `dotnet run --file tools/dev-cli/dev.cs -- self-install` succeeded.
+- `actionlint .github/workflows/workflow.yml` passed with v1.7.12. A local PyYAML check verified both permission sets, unchanged coverage configuration and seven routing cases.
+- Smoke by inspecting a PR, push or merge dispatch. Expect only ci to run, with no OIDC login. In the local condition checks, published releases and confirmed release dispatches reached promotion, while missing confirmation stopped at step one.
+- After merge, dispatch workflow.yml with mode=probe. Expect only release to run, with successful NuGet login and no promotion or uploads. No live release or probe was started here.
+- `ganda repo audit --fix` passed 46 checks with zero failures. workflow-packages-read confirmed the default nuget.org feed needs no packages permission. Three advisories cover build code style, the project URL returning 404 and an unmatched _Imports.cs editorconfig pattern.

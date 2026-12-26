@@ -6,8 +6,8 @@ The repository review found the problems below. This task fixes them together.
 
 ## Checklist
 
-- [ ] **RR-dev-cli-10:** Constructed: every CI run can request a publishing token.
-- [ ] **RR-dev-cli-11:** `workflow.yml` repeats the release condition and warns on every release.
+- [x] **RR-dev-cli-10:** Constructed: every CI run can request a publishing token.
+- [x] **RR-dev-cli-11:** `workflow.yml` repeats the release condition and warns on every release.
 
 ## What to do
 
