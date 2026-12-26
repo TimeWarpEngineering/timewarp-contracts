@@ -16,10 +16,6 @@
 
     <!-- Enable interceptors for TimeWarp.Nuru source generator -->
     <InterceptorsNamespaces>$(InterceptorsNamespaces);TimeWarp.Nuru.Generated</InterceptorsNamespaces>
-
-    <!-- No XML doc file: on .NET 11 RC2 the dev runfile AOT publish (self-install / claim onCreate)
-         fails MSB3030 looking for bin/release/dev.xml. Overrides any root-props setting. -->
-    <GenerateDocumentationFile>false</GenerateDocumentationFile>
   </PropertyGroup>
 
   <ItemGroup>

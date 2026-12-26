@@ -51,8 +51,7 @@ jobs:
       - name: Setup .NET 11
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '11.0.x'
-          dotnet-quality: preview
+          global-json-file: global.json
 
       - name: Validate break-glass confirmation
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'release' && inputs.confirm != 'release'
