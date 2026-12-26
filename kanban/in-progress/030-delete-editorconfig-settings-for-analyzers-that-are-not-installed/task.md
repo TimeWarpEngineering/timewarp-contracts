@@ -10,7 +10,7 @@ The repository review found the problems below. This task fixes them together.
 
 ## Checklist
 
-- [ ] **RR-repo-02:** `.editorconfig` configures analyzers that are not installed.
+- [x] **RR-repo-02:** `.editorconfig` configures analyzers that are not installed.
 
 ## What to do
 
