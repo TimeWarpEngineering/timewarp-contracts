@@ -38,4 +38,4 @@ Answer: The Roslynator rules in `.editorconfig` are deleted. (suggested answer, 
 
 ## Blocked
 
-waiting on Steven: 13 recommendations to decide
+waiting on Steven: decisions recorded, ready to close
