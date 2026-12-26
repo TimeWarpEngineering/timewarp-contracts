@@ -1,0 +1,17 @@
+# Work: 024 Repository review of timewarp-contracts
+
+Review state: `repo-review/state.md`
+
+## Session
+
+- 2026-12-23 inventory unit: claude-opus-5-6, session b4677666-9312-4c6b-808e-f3c0eaa8cf61
+- 2026-12-23 boundary `core` unit: claude-opus-5-6, session 0d067058-0713-427d-a8f5-0a1088068aa3
+- 2026-12-23 boundary `dev-cli` unit: claude-opus-5-6, session 05b249e1-2661-4028-8de2-dddf0432ce57
+- 2026-12-23 boundary `repo` unit: claude-opus-5-6, session 75a10cce-e574-4ed0-9501-551d8f598df4
+- 2026-12-23 synthesis unit: claude-opus-5-6, session ce916f36-c9a0-4df0-baa3-f68fadc2bcc3
+- 2026-12-23 challenge round 1: grok-4.7, session 01a2a2d6-f110-7572-9400-11922f1820f4
+- 2026-12-23 challenge round 2 parked: grok-4.7, session 01a2a2e1-d471-7b31-aeab-8f28aba99c98
+
+## Review running
+
+twe-002
