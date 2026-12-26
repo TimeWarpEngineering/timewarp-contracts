@@ -14,9 +14,9 @@ The repository review found the problems below. This task fixes them together.
 
 ## Checklist
 
-- [ ] **RR-core-03:** Documentation drift: the package readme describes Nuru hint attributes that were removed.
-- [ ] **RR-core-08:** Package versions are copied by hand into a comment and the readme.
-- [ ] **RR-repo-05:** The root readme is a second copy of the package readme.
+- [x] **RR-core-03:** Documentation drift: the package readme describes Nuru hint attributes that were removed.
+- [x] **RR-core-08:** Package versions are copied by hand into a comment and the readme.
+- [x] **RR-repo-05:** The root readme is a second copy of the package readme.
 
 ## What to do
 
