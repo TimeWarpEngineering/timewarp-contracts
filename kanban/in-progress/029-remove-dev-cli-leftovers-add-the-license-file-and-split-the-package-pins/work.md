@@ -2,6 +2,7 @@
 
 - Implementation: Codex task 029 (2026-12-26)
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-26T17:53:42Z
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-6, response model claude-opus-5-6), session d33d50b0-7234-4222-9dca-304423acd6a9, max-turns 80, artifacts verdict.json — 2026-12-26T17:55:12Z
 
 ## Goal (implementer restatement)
 
@@ -20,6 +21,10 @@ Remove dev CLI leftovers, add the license file, and split the package pins
 
 **Done when:** a CI run shows no TWA0023 warning, and the audit passes without `verify-samples`.
 
+## Review
+
+- Round 1: Blocked — open M1
+
 ## Notes
 
 Confirmed the five findings against the claim before editing. The repository has no samples directory. The explicit audit setting in the task's “What to do” section allows removal of the stub. The analyzer reference retains its asset settings. The package already declares Unlicense.
@@ -36,3 +41,10 @@ Removed the dev CLI command that reported success without checking samples and t
 - `rg 'VerifySamplesCommand|NuruApp|verify-samples' tests` found no covering tests. No test files changed.
 - XML comparison against HEAD before commit confirmed that all 13 package names and versions and all three reference attribute sets were preserved.
 - `ganda repo audit --fix` passed, including dev-cli-capabilities. 45 checks passed and none failed. Four advisories remain for build code style, a package project URL returning 404, PR token permissions and the existing unmatched _Imports.cs pattern.
+
+### Review
+
+- Round 1: effort 1, roster general, reviewer-claude, reviewed 084739e27b5958348ed7cca0bd272e79c234c4d0.
+- Counts: 1 bug open (M1), 0 suggestions, 0 nits. No disposition yet; M1 needs a fix pass.
+- M1: six TimeWarp pins changed version in cc4aa4c, but the Results above say all 13 versions were preserved, and the recorded build ran before the pins changed.
+- Files: `review/review-framework.md`, `review/round-1/merged.md`.
