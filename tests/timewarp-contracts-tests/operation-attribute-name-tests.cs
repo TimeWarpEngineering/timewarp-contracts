@@ -4,8 +4,6 @@
 
 namespace OperationAttribute_;
 
-using TimeWarp.Contracts;
-
 public class FullName_Given_
 {
   [System.Runtime.CompilerServices.ModuleInitializer]
