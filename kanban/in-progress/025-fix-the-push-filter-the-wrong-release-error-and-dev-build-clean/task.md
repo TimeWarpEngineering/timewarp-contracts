@@ -6,9 +6,9 @@ The repository review found the problems below. This task fixes them together.
 
 ## Checklist
 
-- [ ] **RR-dev-cli-03:** The push filter skips CI on merges that `dev release` needs a run for.
-- [ ] **RR-dev-cli-01:** Every check-version failure aborts with "version already released".
-- [ ] **RR-dev-cli-02:** `dev build --clean` cleans Debug, then builds Release.
+- [x] **RR-dev-cli-03:** The push filter skips CI on merges that `dev release` needs a run for.
+- [x] **RR-dev-cli-01:** Every check-version failure aborts with "version already released".
+- [x] **RR-dev-cli-02:** `dev build --clean` cleans Debug, then builds Release.
 
 ## What to do
 
