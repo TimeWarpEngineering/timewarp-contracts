@@ -19,6 +19,7 @@
 - Check whether the nuget.org trusted-publishing policy names a GitHub environment. Run the probe after the merge.
 - Check each place against the review snapshot before changing it. Change only what this card names. Stop before a release.
 - M1 – Use `global-json-file: global.json` in both Setup .NET 11 steps and preserve task 031’s released SDK selection.
+- Resolve the workflow conflict with origin/master (7efac0d74) so both changes stand and run the checks covering the workflow.
 
 ## Review
 
@@ -34,6 +35,8 @@
 Split CI and release so pull requests, pushes and merge dispatches have only read access to contents. The release job checks manual confirmation before checkout or login, keeps probes separate from promotion, and supplies the temporary NuGet key only through the promotion step's environment. Coverage and package uploads stay in CI. Both jobs install the released .NET SDK specified by global.json.
 
 ### How to validate
+- Merge fix for 7efac0d74 – `./bin/dev build` passed with zero warnings and errors. No test files changed or were named. PyYAML confirmed both SDK steps match master, CI retains coverage and read-only permissions, and release checks confirmation first and has no upload steps. The workflow matches the previously linted task version.
+- Merge fix audit – `ganda repo audit --fix` passed 46 checks with zero failures and the same three warnings.
 
 - M1 fix pass – `dotnet --version` selected 11.0.101 and `./bin/dev build` passed with zero warnings and errors. No test files changed or were named in M1.
 - PyYAML verified exactly one setup-dotnet step per job with only `global-json-file: global.json`. The SDK file matches origin/master byte for byte. The host opens the PR later. Check its ci setup log for a released 11.0 SDK.
