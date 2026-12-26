@@ -6,11 +6,11 @@ The repository review found the problems below. This task fixes them together.
 
 ## Checklist
 
-- [ ] **RR-dev-cli-07:** `verify-samples` reports success and checks nothing.
-- [ ] **RR-dev-cli-08:** `tools/dev-cli/source/Directory.Build.props` applies to nothing.
-- [ ] **RR-dev-cli-12:** `dev.cs` causes two TWA0023 warnings in every CI run.
-- [ ] **RR-repo-04:** The public repository has no license file.
-- [ ] **RR-repo-06:** All 13 package pins are on one line.
+- [x] **RR-dev-cli-07:** `verify-samples` reports success and checks nothing.
+- [x] **RR-dev-cli-08:** `tools/dev-cli/source/Directory.Build.props` applies to nothing.
+- [x] **RR-dev-cli-12:** `dev.cs` causes two TWA0023 warnings in every CI run.
+- [x] **RR-repo-04:** The public repository has no license file.
+- [x] **RR-repo-06:** All 13 package pins are on one line.
 
 ## What to do
 
