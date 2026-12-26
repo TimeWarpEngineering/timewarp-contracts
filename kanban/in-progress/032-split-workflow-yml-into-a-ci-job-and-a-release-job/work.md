@@ -26,7 +26,7 @@
 ## Review
 
 - Round 1: Blocked — open M1
-
+- Round 2: Done
 ## Notes
 
 - Confirmed the shared job permissions, repeated conditions and unconditional successful-run coverage upload. PushPackagesAsync already reads NUGET_API_KEY.
@@ -58,4 +58,7 @@ Initial implementation checks
 - Findings: 1 bug open (M1), 0 suggestion, 0 nit. M1 addressed in the fix pass by copying the SDK settings from origin/master and updating both jobs without merging.
 - M1: the branch merges with current master without a conflict, but the `ci` job keeps `dotnet-version: '11.0.x'` with `dotnet-quality: preview`, which undoes task 031 there. Only the `release` job gets `global-json-file: global.json`.
 - The restated goal matches the task.
-- Files: `review/review-framework.md` and `review/round-1/`.
+- Round 2, effort 2, roster `general`, reviewed commit 5554b696cb47a116fa8fda6f7d49cc57ed79c1f2, delta since round 1.
+- Round 2 findings: M1 fixed, no new findings. Both jobs use only `global-json-file: global.json`, and the branch merges with origin/master (8e4b68b) without a conflict or a change to `workflow.yml`.
+- Final counts: 1 bug fixed, 0 open, 0 wontfix. Disposition: clean after 2 rounds.
+- Files: `review/review-framework.md`, `review/round-1/` and `review/round-2/`.
