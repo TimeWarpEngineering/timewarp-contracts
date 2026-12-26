@@ -6,7 +6,7 @@ The repository review found the problems below. This task fixes them together.
 
 ## Checklist
 
-- [ ] **RR-dev-cli-09:** CI builds the published package with a release candidate SDK.
+- [x] **RR-dev-cli-09:** CI builds the published package with a release candidate SDK.
 
 ## What to do
 
