@@ -9,15 +9,7 @@ on:
   push:
     branches: [ master, main ]
     # A kanban-only merge must not rebuild. Pull requests do not use this filter.
-    paths:
-      - 'source/**'
-      - 'tests/**'
-      - 'tools/**'
-      - '.github/workflows/**'
-      - 'Directory.Build.props'
-      - 'Directory.Packages.props'
-      - 'global.json'
-      - 'timewarp-contracts.slnx'
+    paths-ignore: ['kanban/**']
   pull_request:
     # No paths filter: every pull request reports CI. The pipeline decides what to run.
     branches: [ master, main, 'feature/**' ]
