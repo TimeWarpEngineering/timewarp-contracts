@@ -1,10 +1,13 @@
 # Repository review state
 
+- Challenge replies this run: 1
+- Challenge calls this run: 2 of 192
+- Verified RR-core-05 round 2: Revise gpt-6.3-astra challenge/round-2/rr-core-05.md
 - Decisions: operator decision needed before challenge round 2 can be written. RR-core-05 and RR-dev-cli-04 still need one verdict each, testing the corrected claims in `challenge/round-1/grok-01a2a2d6-f110-7572-9400-11922f1820f4.md`. grok-4.7 session 01a2a2e1 cannot verdict them: that model revised both in round 1 (session 01a2a2d6), and claude-opus-5-6 raised them (core session 0d067058, dev-cli session 05b249e1). Independence for both is unavailable from this session. Unblocks when a person sets Status to active and runs `ganda repo review --resume 024 --challenger-profile` with a model other than grok-4.7 and other than claude-opus-5-6. If no such reviewer will be available, say so: the next unit writes `challenge/round-2/unavailable.md`, then disposition.
-- Verification: awaiting RR-core-01, RR-core-02, RR-core-03, RR-core-04, RR-core-05, RR-core-06, RR-core-07, RR-core-08, RR-dev-cli-01, RR-dev-cli-02, RR-dev-cli-03, RR-dev-cli-04, RR-dev-cli-05, RR-dev-cli-06, RR-dev-cli-07, RR-dev-cli-08, RR-dev-cli-09, RR-dev-cli-10, RR-dev-cli-11, RR-dev-cli-12, RR-repo-01, RR-repo-02, RR-repo-04, RR-repo-05, RR-repo-06, RR-repo-07 (not double-checked: 0, correction not confirmed: 2)
+- Verification: awaiting RR-core-01, RR-core-02, RR-core-03, RR-core-04, RR-core-05, RR-core-06, RR-core-07, RR-core-08, RR-dev-cli-01, RR-dev-cli-02, RR-dev-cli-03, RR-dev-cli-04, RR-dev-cli-05, RR-dev-cli-06, RR-dev-cli-07, RR-dev-cli-08, RR-dev-cli-09, RR-dev-cli-10, RR-dev-cli-11, RR-dev-cli-12, RR-repo-01, RR-repo-02, RR-repo-04, RR-repo-05, RR-repo-06, RR-repo-07 (not double-checked: 0, correction not confirmed: 1)
 - Coverage: complete
 - Delivery: incomplete
-- Correction not confirmed: 2 RR-core-05, RR-dev-cli-04
+- Correction not confirmed: 1 RR-dev-cli-04
 - Not double-checked: 0
 - Verified RR-repo-07 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2d6-f110-7572-9400-11922f1820f4.md#RR-repo-07
 - Verified RR-repo-06 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2d6-f110-7572-9400-11922f1820f4.md#RR-repo-06
