@@ -25,7 +25,7 @@ Remove dev CLI leftovers, add the license file, and split the package pins
 ## Review
 
 - Round 1: Blocked — open M1
-
+- Round 2: Done
 ## Notes
 
 Confirmed the five findings against the claim before editing. The repository has no samples directory. The explicit audit setting in the task's “What to do” section allows removal of the stub. The analyzer reference retains its asset settings. The package already declares Unlicense.
@@ -46,6 +46,9 @@ Removed the dev CLI command that reported success without checking samples and t
 ### Review
 
 - Round 1: effort 1, roster general, reviewer-claude, reviewed 084739e27b5958348ed7cca0bd272e79c234c4d0.
-- Counts: 1 bug open (M1), 0 suggestions, 0 nits. No disposition yet; M1 needs a fix pass.
-- M1: six TimeWarp pins changed version in cc4aa4c, but the Results above say all 13 versions were preserved, and the recorded build ran before the pins changed.
-- Files: `review/review-framework.md`, `review/round-1/merged.md`.
+- Round 1 raised M1 (bug): the Results said all 13 pin versions were preserved although six had changed, and the recorded build ran before the pins changed.
+- Round 2: effort 1, roster general, reviewer-claude, reviewed dad853c9e2ff5b1dd9b1793dfff0539c6bb08992. M1 is fixed. The Results list the six updates, and the restore output and assemblies from the new build match the new pins.
+- Final counts: bugs 0 open, 1 fixed, 0 wontfix. No suggestions or nits.
+- Disposition: clean.
+- Left for CI on the pull request: no TWA0023 warning, and the test run on Jaribu.TestingPlatform beta.27.
+- Files: `review/review-framework.md`, `review/round-1/merged.md`, `review/round-2/merged.md`.
