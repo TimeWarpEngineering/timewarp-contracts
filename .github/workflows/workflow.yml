@@ -36,55 +36,26 @@ defaults:
 
 jobs:
   ci:
+    if: github.event_name == 'pull_request' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'merge')
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write  # Required for NuGet Trusted Publishing (OIDC)
-      actions: read    # Release mode lists CI runs and downloads their package artifacts
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # Full history required for the release gate's tag/ancestor checks
+          fetch-depth: 0
 
       - name: Setup .NET 11
         uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json
 
-      - name: Validate break-glass confirmation
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'release' && inputs.confirm != 'release'
-        run: |
-          Write-Output "::error::mode=release requires confirm=release. Refusing to run a break-glass release."
-          exit 1
-
-      - name: NuGet login (OIDC Trusted Publishing)
-        if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'release' && inputs.confirm == 'release') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'probe')
-        id: nuget-login
-        uses: nuget/login@v1
-        with:
-          user: TimeWarp.Enterprises
-
-      - name: Trusted publishing probe result
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'probe'
-        run: echo "Trusted publishing OK — OIDC exchange succeeded for this repo + workflow.yml. (A failure of the NuGet login step above means the policy is missing or misconfigured on NuGet.org.)"
-
       - name: Run CI Pipeline
-        if: github.event_name != 'workflow_dispatch' || inputs.mode != 'probe'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          if ('${{ github.event_name }}' -eq 'release') {
-            dotnet run --file tools/dev-cli/dev.cs -- workflow --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}"
-          }
-          elseif ('${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'release' && inputs.confirm == 'release' }}' -eq 'true') {
-            dotnet run --file tools/dev-cli/dev.cs -- workflow --mode release --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}"
-          }
-          else {
-            dotnet run --file tools/dev-cli/dev.cs -- workflow
-          }
-          exit $LASTEXITCODE
+        run: dotnet run --file tools/dev-cli/dev.cs -- workflow
 
       - name: coverage
         if: success()
@@ -95,10 +66,52 @@ jobs:
           if-no-files-found: warn
 
       - name: Upload Artifacts
-        # Skip in release mode: release promotes the already-uploaded merge artifact.
-        if: always() && github.event_name != 'release' && !(github.event_name == 'workflow_dispatch' && inputs.mode == 'release' && inputs.confirm == 'release')
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: Packages-${{ github.run_number }}
           path: artifacts/packages/*.nupkg
           if-no-files-found: ignore
+
+  release:
+    if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'release' || inputs.mode == 'probe'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read    # Find and download the tested CI artifact
+      id-token: write  # NuGet Trusted Publishing
+
+    steps:
+      - name: Validate break-glass confirmation
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'release' && inputs.confirm != 'release'
+        run: |
+          Write-Output "::error::mode=release requires confirm=release. Refusing to run a break-glass release."
+          exit 1
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Full history required for the release gate's tag/ancestor checks
+
+      - name: Setup .NET 11
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: NuGet login (OIDC Trusted Publishing)
+        id: nuget-login
+        uses: nuget/login@v1
+        with:
+          user: TimeWarp.Enterprises
+
+      - name: Trusted publishing probe result
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'probe'
+        run: echo "Trusted publishing OK — OIDC exchange succeeded for this repo + workflow.yml. (A failure of the NuGet login step above means the policy is missing or misconfigured on NuGet.org.)"
+
+      - name: Promote CI packages
+        if: inputs.mode != 'probe'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
+          MODE: ${{ inputs.mode || 'release' }}
+        run: dotnet run --file tools/dev-cli/dev.cs -- workflow --mode "$env:MODE"

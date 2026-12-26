@@ -7,7 +7,7 @@
 // lib/net11.0.
 // Release: tag-gate → check-version → locate-run → download-artifact → verify → push.
 // Release promotes the CI Packages-* artifact (Nuru 458 build-once/promote) — no rebuild.
-// Push target is nuget.org via the OIDC key workflow.yml passes as --api-key.
+// Push target is nuget.org via the OIDC key workflow.yml supplies via NUGET_API_KEY.
 // workflow_dispatch without --mode stays merge and does not publish.
 // Handlers run in-process so CI needs no ./bin/dev. dev release remains the human
 // tag and GitHub Release cut; this command is what Actions calls.
