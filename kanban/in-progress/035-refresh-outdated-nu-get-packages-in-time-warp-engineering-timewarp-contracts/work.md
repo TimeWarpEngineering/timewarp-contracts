@@ -1,6 +1,7 @@
 ## Session
 
 - Implementation by Codex on task 035 for wave 20261227T201055Z-924303.
+- Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Blocked — 2026-12-27T20:48:45Z
 
 ## Goal (implementer restatement)
 
@@ -33,3 +34,7 @@ Updated the four development dependencies and passed the numeric GitHub Actions 
 - No test files changed or referenced WorkflowCommand. No release or artifact download was run.
 - After the fix, `ganda repo audit --fix` passed 47 checks only after changing the source version to beta.42. Expect the version to remain beta.41 for this wave.
 - `ganda repo audit` on the restored tree passed 46 checks and failed only released-version. Warnings covered the project URL returning 404 and the unmatched _Imports.cs pattern.
+
+## Blocked
+
+2026-12-27: Exempt this dev-only wave from the released-version audit rule or amend task 035 to authorize the source version bump to 2.0.0-beta.42.
