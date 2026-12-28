@@ -119,18 +119,15 @@ public sealed partial class WorkflowCommand
 
       string headSha = headCommandOutput.Stdout.Trim();
 
-      CommandOutput runListCommandOutput;
-      try
-      {
-        runListCommandOutput = await Gh.Run().List()
-          .WithWorkflow("workflow.yml")
-          .WithCommit(headSha)
-          .WithStatus("success")
-          .WithJson("databaseId", "event", "headSha", "createdAt")
-          .WithNoValidation()
-          .CaptureAsync(CancellationToken);
-      }
-      catch (System.ComponentModel.Win32Exception)
+      CommandOutput runListCommandOutput = await Gh.Run().List()
+        .WithWorkflow("workflow.yml")
+        .WithCommit(headSha)
+        .WithStatus("success")
+        .WithJson("databaseId", "event", "headSha", "createdAt")
+        .WithNoValidation()
+        .CaptureAsync(CancellationToken);
+
+      if (runListCommandOutput.NotFound)
       {
         return new LocateRunOutcome(LocateRunStatus.GhUnavailable, headSha, [], null);
       }
