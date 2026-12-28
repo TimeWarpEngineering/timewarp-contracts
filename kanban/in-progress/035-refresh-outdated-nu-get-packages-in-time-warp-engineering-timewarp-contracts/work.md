@@ -4,6 +4,7 @@
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Blocked — 2026-12-27T20:48:45Z
 - Resumed after the version instruction changed in 23eca02.
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-28T05:56:55Z
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-6, response model claude-opus-5-6), session 973cdc20-a4fb-45d5-b281-ddcd47df9875, max-turns 80, artifacts verdict.json — 2026-12-28T05:58:26Z
 
 ## Goal (implementer restatement)
 
@@ -17,6 +18,10 @@
 - Every outdated pin is dev-only. Bump them. The wave merges this task and does not release this repo. Change <Version> in source/Directory.Build.props only as the released-version check of `ganda repo audit --fix` writes it (allowed 2026-12-28: what the audit fixes is the intended baseline).
 - After the bump, build. Commit the bump, then for each new diagnostic id run `ganda repo fix <ID> --dry-run`. When it applies a code fix the bumped analyzer package ships, run `ganda repo fix <ID>` and commit that diff. Hand-fix only the ids it reports with no code fix and the sites it leaves. Do not name an id whose fix deletes text (TWA0053 deletes every comment it reports); hand-fix those.
 - Edit Directory.Packages.props in this repo only.
+
+## Review
+
+- Round 1: Blocked — open M1
 
 ## Notes
 
@@ -33,3 +38,9 @@ Updated TimeWarp.Amuru and TimeWarp.Amuru.Tools to 3.0.0-beta.19, TimeWarp.Termi
 - Smoke — Run `./bin/dev build`. Expect the contracts and test projects to compile. Both built with zero warnings and zero errors.
 - No test files changed and `rg WorkflowCommand tests` found no covering tests. CI runs the full suite. The artifact download was not exercised.
 - Run `ganda repo audit --fix`. Expect the released-version check to pass. The audit wrote beta.42 and reported 47 passed, zero failed and two warnings. The package project URL returned HTTP 404 and the `_Imports.cs` pattern at .editorconfig line 11 matched no files.
+
+### Review
+
+- Round 1, effort 1, roster general, reviewed c387217. One bug open (M1), none fixed, none wontfix.
+- M1: Amuru beta.19 returns `CommandOutput.NotFound` where beta.18 threw `Win32Exception`, so the missing-gh branch in `LocateCiRunAsync` no longer runs.
+- Disposition: pending the fix pass for M1. The goal restatement matches the task, so no misread is recorded.
