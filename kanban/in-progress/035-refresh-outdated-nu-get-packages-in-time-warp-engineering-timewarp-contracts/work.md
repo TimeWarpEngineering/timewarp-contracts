@@ -24,7 +24,7 @@
 ## Review
 
 - Round 1: Blocked — open M1
-
+- Round 2: Done
 ## Notes
 
 - Scoped the package edits to Directory.Packages.props. Applied the task's hand-fix instruction to the one compiler error from the new Amuru.Tools API.
@@ -48,3 +48,5 @@ Updated TimeWarp.Amuru and TimeWarp.Amuru.Tools to 3.0.0-beta.19, TimeWarp.Termi
 - Round 1, effort 1, roster general, reviewed c387217. One bug open (M1), none fixed, none wontfix.
 - M1: Amuru beta.19 returns `CommandOutput.NotFound` where beta.18 threw `Win32Exception`, so the missing-gh branch in `LocateCiRunAsync` no longer runs.
 - Fix pass 2 addressed M1 by checking `NotFound` before `ExitCode`. The goal restatement matches the task, so no misread is recorded.
+- Round 2, effort 1, roster general, reviewed 65f8c83. M1 is fixed and there are no new findings. Final counts: one bug fixed, none open, none wontfix.
+- Disposition: clean. Records are `review/review-framework.md` and `review/round-2/merged.md`.
