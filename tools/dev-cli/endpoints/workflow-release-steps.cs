@@ -119,26 +119,27 @@ public sealed partial class WorkflowCommand
 
       string headSha = headCommandOutput.Stdout.Trim();
 
-      CommandOutput runListCommandOutput = await Gh.Run().List()
-        .WithWorkflow("workflow.yml")
-        .WithCommit(headSha)
-        .WithStatus("success")
-        .WithJson("databaseId", "event", "headSha", "createdAt")
-        .WithNoValidation()
-        .CaptureAsync(CancellationToken);
-
-      if (runListCommandOutput.NotFound)
+      GhRunListResult ghRunListResult;
+      try
+      {
+        ghRunListResult = await CiRunLookup.ListRunsAsync(headSha, CancellationToken);
+      }
+      catch (System.ComponentModel.Win32Exception)
       {
         return new LocateRunOutcome(LocateRunStatus.GhUnavailable, headSha, [], null);
       }
 
-      if (runListCommandOutput.ExitCode != 0)
+      if (ghRunListResult.Output.NotFound)
       {
-        return new LocateRunOutcome(LocateRunStatus.GhFailed, headSha, [], runListCommandOutput.Stderr.Trim());
+        return new LocateRunOutcome(LocateRunStatus.GhUnavailable, headSha, [], null);
       }
 
-      List<CiRunSummary>? runs = JsonSerializer.Deserialize(runListCommandOutput.Stdout, DevCliJsonContext.Default.ListCiRunSummary);
-      IReadOnlyList<CiRunSummary> candidateRuns = CiRunPromotion.OrderCandidateRuns(runs ?? [], headSha);
+      if (!ghRunListResult.Success)
+      {
+        return new LocateRunOutcome(LocateRunStatus.GhFailed, headSha, [], ghRunListResult.Output.Stderr.Trim());
+      }
+
+      IReadOnlyList<CiRunSummary> candidateRuns = CiRunLookup.Candidates(ghRunListResult.Runs, headSha);
 
       return candidateRuns.Count == 0
         ? new LocateRunOutcome(LocateRunStatus.NoMatchingRun, headSha, [], null)
